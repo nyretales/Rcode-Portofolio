@@ -3,49 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R•CODE — Creative Technology Studio</title>
+<title>R•CODE — Studio Teknologi Kreatif</title>
 <meta name="theme-color" content="#101310">
 <meta name="description" content="R•CODE memadukan kreativitas, teknologi, dan pemecahan masalah bisnis: website berkarakter, sistem otomasi, dan visual bergerak.">
-<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://rcode-theta.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="R•CODE">
-<meta property="og:title" content="R•CODE — Creative Technology Studio">
-<meta property="og:description" content="Website berkarakter, sistem otomasi, dan visual bergerak yang dibentuk dari masalah nyata.">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="R•CODE — Studio Teknologi Kreatif">
+<meta property="og:description" content="Website berkarakter, sistem otomasi kerja dengan AI, dan visual bergerak. Dari ide menjadi website, dari proses menjadi otomasi.">
 <meta property="og:url" content="https://rcode-theta.vercel.app/">
 <meta property="og:image" content="https://rcode-theta.vercel.app/assets/og-cover.jpg">
-<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="R•CODE — Creative Technology Studio">
+<meta property="og:image:alt" content="R•CODE — Studio Teknologi Kreatif">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="R•CODE — Creative Technology Studio">
-<meta name="twitter:description" content="Website berkarakter, sistem otomasi, dan visual bergerak yang dibentuk dari masalah nyata.">
+<meta name="twitter:title" content="R•CODE — Studio Teknologi Kreatif">
+<meta name="twitter:description" content="Website berkarakter, sistem otomasi kerja dengan AI, dan visual bergerak.">
 <meta name="twitter:image" content="https://rcode-theta.vercel.app/assets/og-cover.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"R•CODE","alternateName":"R•CODE Creative Technology Studio","url":"https://rcode-theta.vercel.app/","logo":"https://rcode-theta.vercel.app/assets/plogo.webp","image":"https://rcode-theta.vercel.app/assets/og-cover.jpg","description":"Studio kreatif yang memadukan desain antarmuka, rekayasa web, kecerdasan buatan, dan visual bergerak.","areaServed":"ID","priceRange":"$$","sameAs":["https://www.instagram.com/rcode.imagination","https://wa.me/6282319527214"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+62-823-1952-7214","url":"https://wa.me/6282319527214"}}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"R•CODE","alternateName":"R•CODE Imagination","description":"Studio teknologi kreatif: website berkarakter, otomasi kerja dengan AI, dan visual bergerak.","url":"https://rcode-theta.vercel.app/","logo":"https://rcode-theta.vercel.app/assets/mark.webp","image":"https://rcode-theta.vercel.app/assets/og-cover.jpg","telephone":"+6282319527214","areaServed":"ID","availableLanguage":"id","contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+6282319527214","availableLanguage":"id","url":"https://wa.me/6282319527214"},"sameAs":["https://www.instagram.com/rcode.imagination","https://wa.me/6282319527214"]}
 </script>
+<script>(function(){try{var d=document.documentElement,n=navigator,c=matchMedia('(pointer:coarse)').matches,l=(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2);if(c||l)d.classList.add('lite')}catch(e){}})()</script>
 <link rel="icon" type="image/webp" href="assets/mark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Sora:wght@600..800&family=JetBrains+Mono:wght@400..500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Sora:wght@600..800&family=JetBrains+Mono:wght@400..500&display=swap"></noscript>
 <style>
 /* ============ PALET: zonagreen-creative-lab (ganti nilai di sini saja) ============ */
 :root{
   --bg:#101310;          /* dasar halaman */
   --bg-2:#151a15;        /* permukaan kartu */
   --bg-3:#1b221b;        /* permukaan terangkat */
-  --line:rgba(170,235,185,.12);
-  --line-2:rgba(170,235,185,.26);
+  --line:color-mix(in srgb,var(--frost) 12%,transparent);
+  --line-2:color-mix(in srgb,var(--frost) 26%,transparent);
   --text:#eef5ee;
   --muted:#9aab9d;
   --accent:#34e5a0;      /* hijau utama */
   --accent-2:#b8f55a;    /* hijau limau (aksen sekunder) */
-  --accent-rgb:52,229,160;
-  --accent-2-rgb:184,245,90;
-  --mint-rgb:120,255,190;
-  --deep-rgb:31,90,51;
+  --mint:#78ffbe;        /* mint terang (garis & sorot) */
+  --frost:#aaebb9;       /* hijau es (garis tipis) */
   --deep:#1f5a33;        /* hijau tua untuk glow */
   --ink:#08130b;         /* teks di atas aksen */
   --ok:#34e5a0;
@@ -60,17 +58,19 @@ body{background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--sans);overfl
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
    radial-gradient(700px circle at var(--mx,75%) var(--my,8%),color-mix(in srgb,var(--accent) 10%,transparent),transparent 65%),
-   radial-gradient(900px 600px at 0% 30%,rgba(var(--deep-rgb),.22),transparent 70%),
-   radial-gradient(900px 600px at 100% 70%,rgba(var(--deep-rgb),.18),transparent 70%)}
+   radial-gradient(900px 600px at 0% 30%,color-mix(in srgb,var(--deep) 22%,transparent),transparent 70%),
+   radial-gradient(900px 600px at 100% 70%,color-mix(in srgb,var(--deep) 18%,transparent),transparent 70%)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 code{font:500 .85em var(--mono);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
 *{-webkit-tap-highlight-color:transparent}
-canvas:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:18px}
+canvas:focus:not(:focus-visible){outline:none}
+main:focus{outline:none}
 .skip-link{position:absolute;left:-999px;top:10px;background:var(--accent);color:var(--ink);padding:10px 16px;border-radius:10px;z-index:100;font-weight:600}
 .skip-link:focus{left:12px}
-.inner{width:min(1200px,100% - 48px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.inner{margin-inline:auto}
 .section{padding:clamp(56px,8vw,96px) 0}
 .eyebrow{font:500 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
 h1,h2,h3{font-family:var(--disp);letter-spacing:-.035em;line-height:1.08}
@@ -81,20 +81,20 @@ h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:700;max-width:19ch}
 /* ---------- buttons ---------- */
 .btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;font:600 .95rem var(--sans);border:1px solid var(--line-2);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));transition:transform .2s,border-color .2s,box-shadow .2s,background .2s;overflow:hidden}
 .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
-.btn-pri{background:linear-gradient(180deg,#42f0ae,var(--accent));color:var(--ink);border-color:var(--accent);box-shadow:0 10px 36px -12px var(--accent)}
+.btn-pri{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:var(--ink);border-color:var(--accent);box-shadow:0 10px 36px -12px var(--accent)}
 .btn-pri:hover{box-shadow:0 14px 44px -10px var(--accent);border-color:var(--accent-2)}
+.btn-sec{background:rgba(255,255,255,.02)}
 .btn svg{width:16px;height:16px}
-
 /* ---------- nav ---------- */
 header{position:fixed;inset:16px 0 auto;z-index:50}
-.nav{width:min(1200px,100% - 32px);margin-inline:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 12px 10px 24px;border-radius:20px;border:1px solid var(--line);background:rgba(16,19,16,.62);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 20px 50px -30px #000}
+.nav{width:min(1200px,100% - 32px);margin-inline:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 12px 10px 24px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 20px 50px -30px #000}
 .brand{display:inline-flex;align-items:center;gap:10px;font:700 1.15rem var(--disp);letter-spacing:-.02em}
 .mark{width:34px;height:34px;border-radius:50%;display:block;object-fit:cover;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 22px -4px var(--accent)}
 .links{display:flex;gap:4px}
 .links a{position:relative;padding:9px 15px;border-radius:12px;font-size:.9rem;color:var(--muted);transition:color .2s,background .2s}
 .links a:hover{color:var(--text)}
-.links a[aria-current=true]{color:var(--text);background:rgba(var(--mint-rgb),.08);box-shadow:inset 0 0 0 1px var(--line-2)}
-.nav .btn{justify-self:end;padding:11px 18px;font-size:.88rem;border-radius:12px;background:rgba(var(--accent-rgb),.08)}
+.links a[aria-current=true]{color:var(--text);background:color-mix(in srgb,var(--mint) 8%,transparent);box-shadow:inset 0 0 0 1px var(--line-2)}
+.nav .btn{justify-self:end;padding:11px 18px;font-size:.88rem;border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .burger{display:none;justify-self:end;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);place-items:center}
 .burger svg{width:22px;height:22px}
 .mnav{display:none}
@@ -102,28 +102,35 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
   .links,.nav>.btn{display:none}
   .nav{grid-template-columns:1fr auto}
   .burger{display:grid}
-  .mnav{display:none;width:min(1200px,100% - 32px);margin:8px auto 0;padding:10px;border-radius:20px;border:1px solid var(--line);background:rgba(16,19,16,.92);backdrop-filter:blur(18px);flex-direction:column;gap:2px}
+  .mnav{display:none;width:min(1200px,100% - 32px);margin:8px auto 0;padding:10px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(18px);flex-direction:column;gap:2px}
   .mnav.open{display:flex}
   .mnav a{padding:14px 16px;border-radius:12px;color:var(--muted)}
-  .mnav a:hover{background:rgba(var(--mint-rgb),.06);color:var(--text)}
+  .mnav a:hover{background:color-mix(in srgb,var(--mint) 6%,transparent);color:var(--text)}
   .mnav .btn{margin-top:6px;justify-content:center;color:var(--ink)}
+  /* tanpa JavaScript: burger disembunyikan, menu tampil sebagai baris yang bisa digeser */
+  .no-js .burger{display:none}
+  .no-js .nav{grid-template-columns:1fr}
+  .no-js .mnav{display:flex;flex-direction:row;overflow-x:auto;gap:4px;-webkit-overflow-scrolling:touch}
+  .no-js .mnav a{white-space:nowrap;flex:none}
+  .no-js .mnav .btn{margin-top:0}
 }
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:min(100vh,860px);min-height:min(100svh,860px);display:flex;align-items:center;padding:clamp(104px,12vw,140px) 0 clamp(40px,6vw,72px);overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;border:1px solid var(--line-2);background:rgba(var(--mint-rgb),.05);font:600 .85rem var(--sans);margin-bottom:28px}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;border:1px solid var(--line-2);background:color-mix(in srgb,var(--mint) 5%,transparent);font:600 .85rem var(--sans);margin-bottom:28px}
 .badge svg{width:18px;height:18px;color:var(--accent)}
 .hero h1{font-size:clamp(2.3rem,4.9vw,4.2rem);font-weight:800;max-width:17ch;letter-spacing:-.045em}
 .role{margin-top:26px;font:400 clamp(1.1rem,2vw,1.45rem)/1.6 var(--sans);max-width:36ch}
 .support{margin-top:22px;color:var(--muted);max-width:50ch;font-size:1.05rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
 .hero-art{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
-.hero-art canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none}
+.hero-art canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media(max-width:940px){.hero{min-height:0}.hero-grid{grid-template-columns:1fr;gap:8px}.hero-art{max-width:min(340px,78vw);order:-1;margin:0 auto}.hero h1{max-width:none}}
 
 /* ---------- karya ---------- */
 .cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cs-grid>*,.story>*,.sv-grid>*,.sv-col>*,.flow>*,.res>*,.about>*{min-width:0}
-.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(165deg,var(--bg-3),var(--bg-2) 45%,#101310);box-shadow:0 40px 80px -50px #000, inset 0 1px 0 rgba(255,255,255,.05);transform-style:preserve-3d;transition:transform .25s ease,border-color .25s}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(165deg,var(--bg-3),var(--bg-2) 45%,var(--bg));box-shadow:0 40px 80px -50px #000, inset 0 1px 0 rgba(255,255,255,.05);transform-style:preserve-3d;transition:transform .25s ease,border-color .25s}
 .card:hover{border-color:var(--line-2)}
 .cs{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:22px}
 .browser{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
@@ -133,17 +140,20 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 .open{font:600 .78rem var(--sans);color:var(--accent);white-space:nowrap}
 .vp{position:relative;aspect-ratio:16/10;overflow:hidden;background:
    linear-gradient(135deg,var(--bg-3),var(--bg-2))}
-.vp img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}
-.browser:hover .vp img{transform:scale(1.025)}
-.vp::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(16,19,16,.85));pointer-events:none}
+.vp img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.vp::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 85%,transparent));pointer-events:none}
 .labels{display:flex;flex-wrap:wrap;gap:8px}
 .lbl{font:500 .76rem var(--sans);padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.lbl.live{border-color:var(--line-2);color:var(--accent);background:rgba(var(--accent-rgb),.07)}
+.lbl.live{border-color:var(--line-2);color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .cs h3{font-size:1.55rem;font-weight:600}
 .cs p.d{color:var(--muted);margin-top:-8px}
 .cs p.d b{color:var(--text);font-weight:600}
 .cs .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 .cs .row .btn{padding:13px 20px;font-size:.9rem}
+.wide{grid-column:1/-1}
+.wide .cs{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,3.5vw,44px);align-items:center}
+.cs-info{display:flex;flex-direction:column;gap:22px;min-width:0}
+@media(max-width:940px){.wide .cs{grid-template-columns:1fr}}
 
 .story{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:56px;align-items:center;margin-top:clamp(48px,7vw,76px)}
 .vid{width:min(440px,100%);padding:10px;border-radius:var(--r);margin:0;position:relative}
@@ -154,18 +164,18 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 .more svg{width:34px;height:34px;color:var(--accent);flex:none}
 .more a{color:var(--accent);font-weight:600}
 [hidden]{display:none!important}
-@media(max-width:940px){.cs-grid,.story{grid-template-columns:1fr}.cs-grid,.story{gap:26px}.story .vid{margin:auto}}
+@media(max-width:940px){.cs-grid,.story{grid-template-columns:1fr}.story{gap:26px}.story .vid{margin:auto}}
 
 /* ---------- layanan ---------- */
 .sv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 .sv-col{display:grid;gap:20px}
 .sv{padding:clamp(18px,2.6vw,26px);display:flex;flex-direction:column;gap:20px}
-.sv .vis{border-radius:18px;border:1px solid var(--line);background:rgba(16,19,16,.7);overflow:hidden;position:relative}
+.sv .vis{border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);overflow:hidden;position:relative}
 .sv h3{font-size:1.65rem;font-weight:600}
 .sv p{color:var(--muted)}
 .feat{list-style:none;border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:12px;background:rgba(255,255,255,.015)}
 .feat li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
-.feat svg{flex:none;width:20px;height:20px;padding:3px;margin-top:2px;border-radius:50%;border:1px solid var(--line-2);color:var(--accent);background:rgba(var(--accent-rgb),.08)}
+.feat svg{flex:none;width:20px;height:20px;padding:3px;margin-top:2px;border-radius:50%;border:1px solid var(--line-2);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .lnk{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;font-size:.95rem;transition:gap .2s}
 .lnk:hover{gap:14px}.lnk svg{width:16px;height:16px}
 .sv-web .vis{aspect-ratio:16/10;padding:0}
@@ -182,14 +192,14 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 .st em{position:absolute;top:61px;left:50%;width:84px;transform:translateX(-50%);display:block;font:400 .52rem/1.45 var(--mono);color:var(--muted);text-align:center;font-style:normal}
 .s1{left:4px}.s2{left:92px}.s3{left:180px}
 .out{position:absolute;left:270px;width:70px;height:26px;box-sizing:border-box;display:grid;place-items:center;transform:translateY(-50%);border:1px solid var(--line);border-radius:10px;text-align:center;font:500 .58rem/1 var(--mono);color:var(--muted);background:var(--bg-2);transition:.3s}
-.out.on{border-color:var(--accent);color:var(--text);background:rgba(var(--accent-rgb),.12);box-shadow:0 0 22px -6px var(--accent)}
+.out.on{border-color:var(--accent);color:var(--text);background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:0 0 22px -6px var(--accent)}
 .o1{top:28px}.o2{top:90px}.o3{top:152px}
 .info{margin:12px 6px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:400 .72rem var(--mono);color:var(--muted);display:flex;gap:10px;min-height:42px;align-items:center}
 .info i{color:var(--accent);font-style:normal}
-.dash{stroke-dasharray:4 4;animation:dash 1.2s linear infinite}
+.dash{stroke:color-mix(in srgb,var(--mint) 45%,transparent);stroke-dasharray:4 4;animation:dash 1.2s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-16}}
 .sv-motion{display:grid;grid-template-columns:.8fr 1fr;gap:26px;align-items:center}
-.sv-motion .mini{aspect-ratio:9/16;border-radius:20px;border:1px solid var(--line-2);background:radial-gradient(100% 60% at 50% 0%,rgba(var(--accent-rgb),.28),transparent 70%),var(--bg);position:relative;overflow:hidden;max-height:260px;width:100%;margin:auto}
+.sv-motion .mini{aspect-ratio:9/16;border-radius:20px;border:1px solid var(--line-2);background:radial-gradient(100% 60% at 50% 0%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 70%),var(--bg);position:relative;overflow:hidden;max-height:260px;width:100%;margin:auto}
 .mini .orb{position:absolute;left:50%;top:38%;width:56%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,var(--accent),var(--accent-2),var(--deep),var(--accent));filter:blur(.5px);animation:spin 7s linear infinite;mask:radial-gradient(circle,transparent 42%,#000 44%);-webkit-mask:radial-gradient(circle,transparent 42%,#000 44%)}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .mini .tl{position:absolute;left:12%;right:12%;bottom:12%;display:grid;gap:6px}
@@ -201,7 +211,7 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 /* ---------- cara kerja ---------- */
 .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .step{padding:clamp(22px,3vw,30px)}
-.step .tag{display:inline-block;font:500 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:8px;border:1px solid var(--line-2);background:rgba(var(--accent-rgb),.07);color:var(--text)}
+.step .tag{display:inline-block;font:500 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:8px;border:1px solid var(--line-2);background:color-mix(in srgb,var(--accent) 7%,transparent);color:var(--text)}
 .step h3{font-size:1.45rem;font-weight:600;margin:22px 0 12px}
 .step p{color:var(--muted);font-size:.97rem}
 @media(max-width:940px){.flow{grid-template-columns:1fr}}
@@ -209,8 +219,8 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 /* ---------- sesi ---------- */
 .res{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .rc{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:16px;min-height:0}
-.rc .bdg{align-self:flex-start;font:600 .76rem var(--sans);padding:6px 12px;border-radius:99px;border:1px solid var(--line-2);color:var(--accent);background:rgba(var(--accent-rgb),.08)}
-.rc .bdg.lim{color:var(--accent-2);border-color:rgba(var(--accent-2-rgb),.35);background:rgba(var(--accent-2-rgb),.08)}
+.rc .bdg{align-self:flex-start;font:600 .76rem var(--sans);padding:6px 12px;border-radius:99px;border:1px solid var(--line-2);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.rc .bdg.lim{color:var(--accent-2);border-color:color-mix(in srgb,var(--accent-2) 35%,transparent);background:color-mix(in srgb,var(--accent-2) 8%,transparent)}
 .rc h3{font-size:1.6rem;font-weight:600}
 .rc p{color:var(--muted)}
 .rc .btn{margin-top:auto;align-self:flex-start}
@@ -219,20 +229,20 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 /* ---------- tentang ---------- */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .art{position:relative;display:grid;place-items:center;padding:0}
-.word{position:absolute;right:4%;top:50%;transform:translateY(-50%);font:800 clamp(3.5rem,8vw,6.5rem)/.85 var(--disp);text-align:center;color:transparent;-webkit-text-stroke:1px rgba(var(--mint-rgb),.35);background:linear-gradient(var(--accent),transparent 90%);-webkit-background-clip:text;background-clip:text;opacity:.35;letter-spacing:-.04em;pointer-events:none}
+.word{position:absolute;right:4%;top:50%;transform:translateY(-50%);font:800 clamp(3.5rem,8vw,6.5rem)/.85 var(--disp);text-align:center;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--mint) 35%,transparent);background:linear-gradient(var(--accent),transparent 90%);-webkit-background-clip:text;background-clip:text;opacity:.35;letter-spacing:-.04em;pointer-events:none}
 .pcard{--rx:0deg;--ry:0deg;--px:50%;--py:50%;position:relative;width:min(300px,100%);border-radius:22px;padding:10px;background:rgba(27,34,27,.75);border:1px solid var(--line-2);box-shadow:0 30px 60px -28px #000;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .15s ease-out;z-index:1}
 .ptile{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#1f4a2e,#0e120e);display:grid;place-items:center;border:1px solid var(--line)}
 .ptile::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(240px circle at var(--px) var(--py),rgba(var(--accent-2-rgb),.45),transparent 62%),
-  repeating-linear-gradient(115deg,rgba(var(--accent-rgb),.0) 0 14px,rgba(var(--accent-rgb),.12) 14px 15px,rgba(var(--accent-2-rgb),.1) 15px 16px);mix-blend-mode:color-dodge;opacity:.8}
+  radial-gradient(240px circle at var(--px) var(--py),color-mix(in srgb,var(--accent-2) 45%,transparent),transparent 62%),
+  repeating-linear-gradient(115deg,color-mix(in srgb,var(--accent) 0%,transparent) 0 14px,color-mix(in srgb,var(--accent) 12%,transparent) 14px 15px,color-mix(in srgb,var(--accent-2) 10%,transparent) 15px 16px);mix-blend-mode:color-dodge;opacity:.8}
 .plogo{position:relative;width:68%;height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 18px 50px -10px rgba(0,0,0,.6),0 0 60px -8px var(--accent)}
-.ptile::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(8,19,11,.92))}
+.ptile::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 92%,transparent))}
 .pinfo{position:absolute;left:16px;bottom:14px;z-index:2}
-.pinfo p{font-size:.85rem;color:var(--muted)}.pinfo .pname{font:600 1.25rem/1.2 var(--disp);letter-spacing:-.02em;color:var(--text)}
+.pinfo h3{font-size:1.25rem}.pinfo p{font-size:.85rem;color:var(--muted)}
 .pfoot{display:flex;justify-content:space-between;align-items:center;padding:14px 8px 6px}
 .stat{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:8px}
-.stat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.2);animation:pu 2s infinite}
-@keyframes pu{50%{box-shadow:0 0 0 8px rgba(var(--accent-rgb),0)}}
+.stat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent);animation:pu 2s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 0%,transparent)}}
 .pfoot .btn{padding:9px 14px;font-size:.82rem;border-radius:11px}
 .stack{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px;max-width:360px;position:relative;z-index:1}
 .stack span{padding:7px 14px;border-radius:99px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);font:500 .8rem var(--sans)}
@@ -241,10 +251,10 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 @media(max-width:940px){.about{grid-template-columns:1fr;gap:40px}.word{display:none}.art{order:2}}
 
 /* ---------- kontak ---------- */
-.contact{position:relative;text-align:center;padding:clamp(48px,8vw,76px) clamp(18px,4vw,28px);border-radius:34px;border:1px solid var(--line-2);overflow:hidden;background:radial-gradient(70% 90% at 50% 0%,rgba(var(--deep-rgb),.55),transparent 70%),linear-gradient(180deg,var(--bg-2),var(--bg))}
+.contact{position:relative;text-align:center;padding:clamp(48px,8vw,76px) clamp(18px,4vw,28px);border-radius:34px;border:1px solid var(--line-2);overflow:hidden;background:radial-gradient(70% 90% at 50% 0%,color-mix(in srgb,var(--deep) 55%,transparent),transparent 70%),linear-gradient(180deg,var(--bg-2),var(--bg))}
 .contact h2{margin:0 auto;max-width:17ch;font-weight:800;letter-spacing:-.045em}
 .contact .intro{margin-inline:auto}
-.sweep{position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(var(--accent-2-rgb),.07),transparent 60%);transform:translateX(-100%);animation:sh 7s infinite}
+.sweep{position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,color-mix(in srgb,var(--accent-2) 7%,transparent),transparent 60%);transform:translateX(-100%);animation:sh 7s infinite}
 .cflow{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:26px 0}
 .cflow span.p{padding:9px 16px;border-radius:99px;border:1px solid var(--line-2);font:600 .85rem var(--sans);background:rgba(255,255,255,.03)}
 .cflow span.a{color:var(--accent)}
@@ -257,12 +267,12 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 /* ---------- dock + footer ---------- */
 .dock{display:flex;gap:8px;justify-content:center;width:max-content;margin:40px auto 0;padding:10px;border-radius:22px;border:1px solid var(--line);background:rgba(21,26,21,.85)}
 .dock a{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:transform .2s,border-color .2s,background .2s;color:var(--muted)}
-.dock a:hover{transform:translateY(-6px) scale(1.12);border-color:var(--accent);color:var(--accent);background:rgba(var(--accent-rgb),.08)}
+.dock a:hover{transform:translateY(-6px) scale(1.12);border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .dock svg{width:22px;height:22px}
 footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);position:relative;overflow:hidden}
 .fmain{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:26px 0;font-size:.9rem;color:var(--muted)}
 .fmain nav{display:flex;gap:26px;flex-wrap:wrap}.fmain a:hover{color:var(--text)}
-.sig{font:800 clamp(5rem,22vw,17rem)/.85 var(--disp);letter-spacing:-.06em;text-align:center;white-space:nowrap;background:linear-gradient(180deg,rgba(var(--mint-rgb),.2),transparent 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;margin-bottom:-.06em}
+.sig{font:800 clamp(5rem,22vw,17rem)/.85 var(--disp);letter-spacing:-.06em;text-align:center;white-space:nowrap;background:linear-gradient(180deg,color-mix(in srgb,var(--mint) 20%,transparent),transparent 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;margin-bottom:-.06em}
 .legal{text-align:center;padding:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 .up span{color:var(--accent)}
 
@@ -292,19 +302,19 @@ footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);position
   box-shadow:inset 0 1px 0 var(--lg-hi),inset 0 -1px 0 rgba(0,0,0,.28),var(--lg-shadow);
 }
 .mnav{background:linear-gradient(145deg,rgba(255,255,255,.08),transparent 50%),rgba(14,20,15,.8)}
-.contact{background:radial-gradient(70% 90% at 50% 0%,rgba(var(--accent-rgb),.17),transparent 70%),linear-gradient(145deg,rgba(255,255,255,.07),transparent 45%),var(--lg-tint)}
+.contact{background:radial-gradient(70% 90% at 50% 0%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 70%),linear-gradient(145deg,rgba(255,255,255,.07),transparent 45%),var(--lg-tint)}
 .more{border-style:dashed;border-color:var(--line-2)}
 .nav,.dock{position:relative}
 .nav::before,.dock::before,.card::before,.contact::before,.more::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--sx,25%) var(--sy,0%),rgba(255,255,255,.11),transparent 62%)}
-.nav::after,.dock::after,.card::after,.contact::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,rgba(var(--accent-2-rgb),.32));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.nav::after,.dock::after,.card::after,.contact::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,color-mix(in srgb,var(--accent-2) 32%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .contact::before{z-index:0}
 
 /* elemen kecil di dalam kaca: tint + highlight saja (backdrop-filter bersarang tidak menambah efek) */
 .btn:not(.btn-pri),.lbl,.url,.stack span,.cflow .p,.dock a,.burger,.feat,.sv .vis,.out,.info,.st .c{
   background-color:var(--lg-tint-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-.nav .btn{background:rgba(var(--accent-rgb),.12)}
-.btn-pri{background:linear-gradient(180deg,#5af5b9,var(--accent) 55%,#27c985);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -8px 16px -8px rgba(0,90,45,.4),0 10px 36px -12px var(--accent)}
-.lbl.live{background:rgba(var(--accent-rgb),.1)}
+.nav .btn{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.btn-pri{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent) 55%,color-mix(in srgb,var(--accent) 85%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -8px 16px -8px rgba(0,90,45,.4),0 10px 36px -12px var(--accent)}
+.lbl.live{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .links a[aria-current=true]{background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px var(--line-2)}
 
 /* refraksi (Chromium): peta displacement membelokkan latar di balik kaca kecil */
@@ -315,6 +325,12 @@ footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);position
 @media(prefers-reduced-transparency:reduce){
   .nav,.mnav,.card,.badge,.dock,.contact,.more,.pcard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#161d17}
 }
+
+/* ============ MODE RINGAN: layar sentuh / perangkat low-end (kelas .lite dari skrip di <head>) ============ */
+.lite{--lg-tint:rgba(22,30,24,.9)}
+.lite :is(.nav,.mnav,.card,.vid,.badge,.dock,.contact,.more,.pcard){-webkit-backdrop-filter:none;backdrop-filter:none}
+.lite .ambient i,.lite .sweep,.lite .spark{animation:none}
+.lite .card{transform-style:flat}
 
 /* ============ RESPONSIF: semua gadget ============ */
 header{top:max(12px,env(safe-area-inset-top))}
@@ -349,9 +365,7 @@ img,svg,canvas{max-width:100%}
   .hero{min-height:0;padding-top:88px}.hero-art{max-width:240px}
   .hero-grid{grid-template-columns:1fr 1fr}
 }
-@media(pointer:coarse){.btn,.links a,.dock a,.burger{min-height:44px}.btn{padding-block:13px}
-  .nav,.mnav,.card,.vid,.badge,.dock,.contact,.more,.pcard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  .ambient i{animation:none}}
+@media(pointer:coarse){.btn,.links a,.dock a,.burger{min-height:44px}.btn{padding-block:13px}}
 
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
@@ -362,18 +376,9 @@ img,svg,canvas{max-width:100%}
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
 }
 </style>
-<noscript><style>
-@media(max-width:940px){
-  .nav{grid-template-columns:1fr;justify-items:center;gap:10px;padding:14px}
-  .links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;grid-column:1/-1}
-  .links a{padding:8px 12px}
-  .nav>.btn{display:inline-flex;justify-self:center;grid-column:1/-1}
-  .burger{display:none}
-}
-</style></noscript>
 </head>
 <body class="no-js">
-<div class="ambient" aria-hidden="true"><i style="--s:62vmax;--x:-18%;--y:-12%;--c:rgba(var(--accent-rgb),.24);--dx:12vmax;--dy:14vmax;--t:24s"></i><i style="--s:52vmax;--x:60%;--y:28%;--c:rgba(var(--accent-2-rgb),.14);--dx:-10vmax;--dy:12vmax;--t:28s"></i><i style="--s:72vmax;--x:6%;--y:68%;--c:rgba(var(--deep-rgb),.5);--dx:14vmax;--dy:-10vmax;--t:32s"></i></div>
+<div class="ambient" aria-hidden="true"><i style="--s:62vmax;--x:-18%;--y:-12%;--c:color-mix(in srgb,var(--accent) 24%,transparent);--dx:12vmax;--dy:14vmax;--t:24s"></i><i style="--s:52vmax;--x:60%;--y:28%;--c:color-mix(in srgb,var(--accent-2) 14%,transparent);--dx:-10vmax;--dy:12vmax;--t:28s"></i><i style="--s:72vmax;--x:6%;--y:68%;--c:color-mix(in srgb,var(--deep) 50%,transparent);--dx:14vmax;--dy:-10vmax;--t:32s"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".011 .019" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <a class="skip-link" href="#main">Lewati ke konten</a>
 
@@ -385,13 +390,13 @@ img,svg,canvas{max-width:100%}
     </div>
     <a class="btn" href="#kontak">Diskusikan Proyek</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Buka menu navigasi">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </nav>
-  <div class="mnav" id="mnav">
+  <nav class="mnav" id="mnav" aria-label="Menu navigasi seluler">
     <a href="#home">Beranda</a><a href="#karya">Karya</a><a href="#layanan">Layanan</a><a href="#cara">Cara Kerja</a><a href="#sesi">Sesi</a><a href="#tentang">Tentang</a>
     <a class="btn btn-pri" href="#kontak">Diskusikan Proyek</a>
-  </div>
+  </nav>
 </header>
 
 <main id="main" tabindex="-1">
@@ -399,14 +404,15 @@ img,svg,canvas{max-width:100%}
 <!-- HERO -->
 <section class="hero" id="home" aria-labelledby="hero-title">
   <div class="inner hero-grid">
-    <div>
-      <p class="badge rv"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 2.5 29.5 18.5 45.5 24 29.5 29.5 24 45.5 18.5 29.5 2.5 24 18.5 18.5 24 2.5Z"/></svg>R•CODE — Creative Technology Studio</p>
+    <div class="hero-copy">
+      <p class="badge rv"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 2.5 29.5 18.5 45.5 24 29.5 29.5 24 45.5 18.5 29.5 2.5 24 18.5 18.5 24 2.5Z"/></svg>R•CODE — Studio Teknologi Kreatif</p>
       <h1 id="hero-title" class="rv" style="--rd:.08s">Dari Ide Menjadi Website, Dari Proses Menjadi Otomasi.</h1>
       <p class="role rv" style="--rd:.16s">Menggabungkan peran Designer dan AI untuk mengubah ide menjadi sistem digital yang fungsional.</p>
-      <p class="support rv" style="--rd:.24s">Kami memadukan kreativitas, teknologi, dan cara berpikir bisnis. Setiap proyek dimulai dari masalah nyata, lalu dibentuk menjadi website dan sistem yang punya karakter, bukan sekadar template pasaran.</p>
+          <p class="support rv" style="--rd:.24s">Kami memadukan kreativitas, teknologi, dan cara berpikir bisnis. Setiap proyek dimulai dari masalah nyata, lalu dibentuk menjadi website dan sistem yang punya karakter, bukan sekadar template pasaran.</p>
     </div>
     <div class="hero-art rv" style="--rd:.2s">
-      <canvas id="ptc" role="button" tabindex="0" aria-label="Bentuk partikel interaktif. Gerakkan kursor untuk menggeser, tekan Enter atau Spasi untuk mengganti bentuk."></canvas>
+      <canvas id="ptc" role="button" tabindex="0" aria-label="Bentuk dari titik-titik. Tekan Enter atau Spasi, atau klik, untuk mengganti bentuk."></canvas>
+      <span class="sr-only" id="ptc-status" role="status" aria-live="polite"></span>
     </div>
   </div>
 </section>
@@ -426,9 +432,9 @@ img,svg,canvas{max-width:100%}
       <div class="rv" data-cat="karya" style="--rd:.05s"><article class="card cs tilt">
         <a class="browser" href="https://rana-print.vercel.app" target="_blank" rel="noopener" aria-label="Buka situs Rana Printing">
           <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">rana-print.vercel.app</span><span class="open">Buka Situs ↗</span></div>
-          <div class="vp"><img src="assets/preview-rana.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+          <div class="vp"><img src="assets/preview-rana.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
         </a>
-        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Website • Percetakan</span></div>
+        <div class="labels"><span class="lbl live">Tayang</span><span class="lbl">Website • Percetakan</span></div>
         <h3>Rana Printing — Etalase Online Percetakan</h3>
         <p class="d"><b>Masalah:</b> usaha percetakan butuh tempat pesan yang rapi. <b>Hasil:</b> etalase online siap dipakai pelanggan.</p>
         <div class="row"><a class="btn btn-pri" href="https://rana-print.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Rana%20Printing%20dan%20tertarik%20bikin%20website%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
@@ -437,38 +443,39 @@ img,svg,canvas{max-width:100%}
       <div class="rv" data-cat="karya" style="--rd:.12s"><article class="card cs tilt">
         <a class="browser" href="https://adhwacake.vercel.app" target="_blank" rel="noopener" aria-label="Buka situs Adhwa Cake">
           <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">adhwacake.vercel.app</span><span class="open">Buka Situs ↗</span></div>
-          <div class="vp"><img src="assets/preview-adhwa.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+          <div class="vp"><img src="assets/preview-adhwa.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
         </a>
-        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Website • Toko Kue</span></div>
+        <div class="labels"><span class="lbl live">Tayang</span><span class="lbl">Website • Toko Kue</span></div>
         <h3>Adhwa Cake — Katalog &amp; Pemesanan Online</h3>
         <p class="d"><b>Masalah:</b> toko kue butuh etalase yang mudah dibagikan. <b>Hasil:</b> katalog dan pemesanan online untuk pelanggan.</p>
         <div class="row"><a class="btn btn-pri" href="https://adhwacake.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Adhwa%20Cake%20dan%20tertarik%20bikin%20website%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
       </article></div>
-      <div class="rv" data-cat="karya" style="--rd:0.05s"><article class="card cs tilt">
+      <!-- Urban Cafe (kartu lebar) -->
+      <div class="rv wide" data-cat="karya" style="--rd:0.05s"><article class="card cs tilt">
         <a class="browser" href="https://urban-cafe2.vercel.app" target="_blank" rel="noopener" aria-label="Buka situs Urban Cafe">
           <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">urban-cafe2.vercel.app</span><span class="open">Buka Situs ↗</span></div>
-          <div class="vp"><img src="assets/preview-urban.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+          <div class="vp"><img src="assets/preview-urban.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
         </a>
-        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Website • Resto &amp; Cafe</span></div>
+        <div class="cs-info"><div class="labels"><span class="lbl live">Tayang</span><span class="lbl">Website • Resto &amp; Cafe</span></div>
         <h3>Urban Cafe — Website Resto &amp; Cafe</h3>
         <p class="d"><b>Masalah:</b> pelanggan bingung memilih menu lalu memesan. <b>Hasil:</b> menu responsif di HP dan mudah dibuka dari mana saja.</p>
-        <div class="row"><a class="btn btn-pri" href="https://urban-cafe2.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Urban%20Cafe%20dan%20tertarik%20bikin%20website%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
+        <div class="row"><a class="btn btn-pri" href="https://urban-cafe2.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Urban%20Cafe%20dan%20tertarik%20bikin%20website%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div></div>
       </article></div>
     </div>
 
     <!-- Web Aplikasi -->
     <div class="subhead rv">
       <p class="eyebrow">Web Aplikasi</p>
-      <h2>Sudah dipakai, bukan sekadar contoh.</h2>
-      <p class="intro">Empat aplikasi web yang sudah berjalan. Buka langsung dan coba sendiri.</p>
+      <h2>Sudah dipakai dan dimanfaatkan oleh banyak pengguna, bukan hanya sekadar contoh.</h2>
+      <p class="intro">Empat sampel aplikasi web yang sudah berjalan. Buka langsung dan coba sendiri.</p>
     </div>
     <div class="cs-grid" id="apps">
       <div class="rv" data-cat="karya" style="--rd:0.05s"><article class="card cs tilt">
         <a class="browser" href="https://konveksipro01.vercel.app" target="_blank" rel="noopener" aria-label="Buka situs Kalkulator Konveksi">
           <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">konveksipro01.vercel.app</span><span class="open">Buka Situs ↗</span></div>
-          <div class="vp"><img src="assets/preview-konveksi.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+          <div class="vp"><img src="assets/preview-konveksi.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
         </a>
-        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Web Aplikasi • Konveksi</span></div>
+        <div class="labels"><span class="lbl live">Tayang</span><span class="lbl">Web Aplikasi • Konveksi</span></div>
         <h3>Kalkulator Konveksi</h3>
         <p class="d"><b>Masalah:</b> hitung biaya dan harga produksi konveksi masih manual dan rawan selisih. <b>Hasil:</b> input sekali, estimasi biaya dan harga terhitung otomatis.</p>
         <div class="row"><a class="btn btn-pri" href="https://konveksipro01.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Kalkulator%20Konveksi%20dan%20tertarik%20bikin%20aplikasi%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
@@ -476,19 +483,19 @@ img,svg,canvas{max-width:100%}
       <div class="rv" data-cat="karya" style="--rd:0.12s"><article class="card cs tilt">
         <a class="browser" href="https://studiozg.vercel.app" target="_blank" rel="noopener" aria-label="Buka situs Editor Desain Baju Sekolah">
           <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">studiozg.vercel.app</span><span class="open">Buka Situs ↗</span></div>
-          <div class="vp"><img src="assets/preview-studiozg.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+          <div class="vp"><img src="assets/preview-studiozg.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
         </a>
-        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Web Aplikasi • Desain</span></div>
+        <div class="labels"><span class="lbl live">Tayang</span><span class="lbl">Web Aplikasi • Desain</span></div>
         <h3>Editor Desain Baju Sekolah</h3>
-        <p class="d"><b>Masalah:</b> pelanggan sulit membayangkan seragam sebelum dipesan. <b>Hasil:</b> warna, variasi, logo, dan lengan bisa diganti langsung.</p>
+        <p class="d"><b>Masalah:</b> pelanggan ingin melihat gambar model dan warna seragam yang dipesannya sebelum diproduksi. <b>Hasil:</b> warna, variasi, logo, dan lengan bisa diganti langsung.</p>
         <div class="row"><a class="btn btn-pri" href="https://studiozg.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Editor%20Desain%20Baju%20Sekolah%20dan%20tertarik%20bikin%20aplikasi%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
       </article></div>
       <div class="rv" data-cat="karya" style="--rd:0.05s"><article class="card cs tilt">
         <a class="browser" href="https://dtfstudio.vercel.app" target="_blank" rel="noopener" aria-label="Buka situs Studio Sablon DTF">
           <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">dtfstudio.vercel.app</span><span class="open">Buka Situs ↗</span></div>
-          <div class="vp"><img src="assets/preview-dtf.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+          <div class="vp"><img src="assets/preview-dtf.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
         </a>
-        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Web Aplikasi • Sablon</span></div>
+        <div class="labels"><span class="lbl live">Tayang</span><span class="lbl">Web Aplikasi • Sablon</span></div>
         <h3>Studio Sablon DTF</h3>
         <p class="d"><b>Masalah:</b> menyiapkan desain sablon DTF memakan waktu dan bolak-balik revisi. <b>Hasil:</b> desain disusun dan dilihat hasilnya langsung di browser.</p>
         <div class="row"><a class="btn btn-pri" href="https://dtfstudio.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Studio%20Sablon%20DTF%20dan%20tertarik%20bikin%20aplikasi%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
@@ -496,9 +503,9 @@ img,svg,canvas{max-width:100%}
       <div class="rv" data-cat="karya" style="--rd:0.12s"><article class="card cs tilt">
         <a class="browser" href="https://spjhoktonra.vercel.app" target="_blank" rel="noopener" aria-label="Buka situs Aplikasi SPJ Upah Harian">
           <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">spjhoktonra.vercel.app</span><span class="open">Buka Situs ↗</span></div>
-          <div class="vp"><img src="assets/preview-spj.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></div>
+          <div class="vp"><img src="assets/preview-spj.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
         </a>
-        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Web Aplikasi • Sistem</span></div>
+        <div class="labels"><span class="lbl live">Tayang</span><span class="lbl">Web Aplikasi • Sistem</span></div>
         <h3>Aplikasi SPJ Upah Harian</h3>
         <p class="d"><b>Masalah:</b> rekap upah tenaga harian (HOK) dihitung manual dan rawan salah. <b>Hasil:</b> input sekali, total upah dan laporan terhitung otomatis.</p>
         <div class="row"><a class="btn btn-pri" href="https://spjhoktonra.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Aplikasi%20SPJ%20Upah%20Harian%20dan%20tertarik%20bikin%20aplikasi%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
@@ -508,15 +515,15 @@ img,svg,canvas{max-width:100%}
     <!-- Motion -->
     <div class="story rv" data-cat="eksperimen">
       <figure class="vid tilt">
-        <video id="showVid" src="rcode-showcase-1x1.mp4" poster="assets/poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Contoh video HTML Motion Showcase, rasio 1:1"></video>
-        <figcaption>Contoh video showcase 1:1</figcaption>
+        <video id="showVid" src="rcode-showcase-1x1.mp4" poster="assets/poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Contoh video motion HTML, rasio 1:1"></video>
+        <figcaption>Contoh video 1:1</figcaption>
       </figure>
       <div>
-        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Visual Retensi Tinggi</span></div>
-        <p style="color:var(--accent);margin:18px 0 8px;font-size:.88rem">Desain Visual &amp; Motion</p>
-        <h3 style="font-size:clamp(1.7rem,3vw,2.35rem);font-weight:600">HTML Motion Showcase</h3>
-        <p style="color:var(--muted);margin-top:14px;max-width:46ch"><b style="color:var(--text)">Masalah:</b> kode bagus sulit dipahami kalau hanya berupa teks.</p>
-        <p style="color:var(--muted);margin-top:8px;max-width:46ch"><b style="color:var(--text)">Hasil:</b> video pendek 9:16 dan 1:1 beserta thumbnail.</p>
+        <div class="labels"><span class="lbl live">Tayang</span><span class="lbl">Visual Penahan Perhatian</span></div>
+        <p class="type" style="color:var(--accent);margin:18px 0 8px;font-size:.88rem">Desain Visual &amp; Gerak</p>
+        <h3 style="font-size:clamp(1.7rem,3vw,2.35rem);font-weight:600">Video Motion dari HTML</h3>
+        <p class="n" style="color:var(--muted);margin-top:14px;max-width:46ch"><b style="color:var(--text)">Masalah:</b> kode bagus sulit dipahami kalau hanya berupa teks.</p>
+        <p class="n" style="color:var(--muted);margin-top:8px;max-width:46ch"><b style="color:var(--text)">Hasil:</b> video pendek 9:16 dan 1:1 beserta gambar sampul.</p>
         <a class="btn" style="margin-top:26px" href="https://www.instagram.com/rcode.imagination" target="_blank" rel="noopener">Tonton di Instagram ↗</a>
       </div>
     </div>
@@ -535,39 +542,39 @@ img,svg,canvas{max-width:100%}
     <div class="sv-grid">
       <div class="sv-col">
         <article class="card sv sv-web rv tilt">
-          <div class="vis vis-web"><div class="vp"><img src="assets/preview-rcode.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Pratinjau situs R•CODE"></div></div>
+          <div class="vis vis-web"><div class="vp"><img src="assets/preview-rcode.webp" alt="Tampilan situs portofolio R•CODE" width="1280" height="800" loading="lazy" decoding="async"></div></div>
           <h3>Pembuatan Website Berkarakter</h3>
-          <p>Profil bisnis, landing page, dan web aplikasi yang cepat, responsif di HP, serta punya identitas visual kuat, jauh dari kesan template pasaran.</p>
+          <p>Profil bisnis, halaman promosi, dan web aplikasi yang cepat, responsif di HP, serta punya identitas visual kuat, jauh dari kesan template pasaran.</p>
           <ul class="feat">
-            <li><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2 6.6 11.3 12.5 4.8"/></svg><span>Desain kustom berbasis sistem (<code>DESIGN.md</code>)</span></li>
-            <li><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2 6.6 11.3 12.5 4.8"/></svg><span>Nyaman di layar HP dan cepat dibuka</span></li>
-            <li><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2 6.6 11.3 12.5 4.8"/></svg><span>Siap terhubung ke dashboard atau WhatsApp</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2 6.6 11.3 12.5 4.8"/></svg><span>Desain kustom berbasis sistem (<code>DESIGN.md</code>)</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2 6.6 11.3 12.5 4.8"/></svg><span>Nyaman di layar HP dan cepat dibuka</span></li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2 6.6 11.3 12.5 4.8"/></svg><span>Siap terhubung ke dasbor atau WhatsApp</span></li>
           </ul>
-          <a class="lnk" href="#kontak">Diskusikan kebutuhan website <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m0 0-5-5m5 5-5 5"/></svg></a>
+          <a class="lnk" href="#kontak">Diskusikan kebutuhan website <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m0 0-5-5m5 5-5 5"/></svg></a>
         </article>
       </div>
       <div class="sv-col">
         <article class="card sv rv tilt" style="--rd:.08s">
           <div class="vis pipe" role="group" aria-label="Alur otomasi kerja">
             <div class="pwrap"><div class="pcanvas">
-              <svg viewBox="0 0 340 200" fill="none" aria-hidden="true"><g class="dash" stroke="rgba(var(--mint-rgb),.45)" stroke-width="1.5" stroke-linecap="round"><path d="M70 90H92"/><path d="M158 90H180"/><path d="M246 90C258 90 258 28 270 28"/><path d="M246 90H270"/><path d="M246 90C258 90 258 152 270 152"/></g></svg>
-              <div class="st s1"><div class="c"><small>Input</small><span>Data</span></div><em>form · sheet<br>· api</em></div>
-              <div class="st s2"><div class="c"><small>Processing</small><span>Transform</span></div><em>clean<br>· hitung</em></div>
-              <div class="st s3"><div class="c"><small>Routing</small><span>Logic</span></div><em>filter<br>· kirim</em></div>
-              <div class="out o1" data-o="0">Database</div><div class="out o2" data-o="1">Dashboard</div><div class="out o3" data-o="2">Email</div>
+              <svg viewBox="0 0 340 200" fill="none" aria-hidden="true"><g class="dash" stroke-width="1.5" stroke-linecap="round"><path d="M70 90H92"/><path d="M158 90H180"/><path d="M246 90C258 90 258 28 270 28"/><path d="M246 90H270"/><path d="M246 90C258 90 258 152 270 152"/></g></svg>
+              <div class="st s1"><div class="c"><small>Masukan</small><span>Data</span></div><em>formulir<br>· tabel · api</em></div>
+              <div class="st s2"><div class="c"><small>Proses</small><span>Olah</span></div><em>bersihkan<br>· hitung</em></div>
+              <div class="st s3"><div class="c"><small>Rute</small><span>Logika</span></div><em>saring<br>· kirim</em></div>
+              <div class="out o1" data-o="0">Basis Data</div><div class="out o2" data-o="1">Dasbor</div><div class="out o3" data-o="2">Email</div>
             </div></div>
-            <div class="info" aria-live="off"><i aria-hidden="true">›</i><span id="pinfo">Dashboard: metrik diperbarui otomatis</span></div>
+            <div class="info" aria-live="off"><i>›</i><span id="pinfo">Dashboard: metrik diperbarui otomatis</span></div>
           </div>
           <h3>Otomasi Kerja dengan AI</h3>
           <p>Pekerjaan berulang seperti rekap data, laporan, pengelolaan dokumen, dan pesan pelanggan dijalankan oleh alur otomatis.</p>
-          <a class="lnk" href="#kontak">Diskusikan otomasi kerja <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m0 0-5-5m5 5-5 5"/></svg></a>
+          <a class="lnk" href="#kontak">Diskusikan otomasi kerja <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m0 0-5-5m5 5-5 5"/></svg></a>
         </article>
         <article class="card sv sv-motion rv tilt" style="--rd:.14s">
           <div class="mini" aria-hidden="true"><div class="orb"></div><div class="tl"><i style="--d:0s"></i><i style="--d:.5s"></i><i style="--d:1s"></i></div></div>
           <div class="copy">
             <h3>Visual Bergerak</h3>
-            <p>Ide teknis yang rumit dijelaskan lewat video vertikal pendek yang menahan perhatian sejak detik pertama. Motion graphic 9:16 dan 1:1, thumbnail ikut dibuatkan.</p>
-            <a class="lnk" href="#kontak">Diskusikan produksi visual <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m0 0-5-5m5 5-5 5"/></svg></a>
+            <p>Ide teknis yang rumit dijelaskan lewat video vertikal pendek yang menahan perhatian sejak detik pertama. Grafik gerak 9:16 dan 1:1, gambar sampul ikut dibuatkan.</p>
+            <a class="lnk" href="#kontak">Diskusikan produksi visual <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m0 0-5-5m5 5-5 5"/></svg></a>
           </div>
         </article>
       </div>
@@ -581,18 +588,18 @@ img,svg,canvas{max-width:100%}
     <div class="head rv"><p class="eyebrow">Cara Kerja</p><h2 id="cr-t" style="max-width:22ch">Cepat karena AI, presisi karena kendali manusia.</h2><p class="intro">AI mempercepat pembuatan fondasi dari nol, tapi arah bisnis dan detail kualitas tetap dikerjakan secara terukur.</p></div>
     <div class="flow">
       <article class="card step rv tilt"><span class="tag">Langkah 01</span><h3>Audit &amp; Brief Desain</h3><p>Memetakan tujuan bisnis, target audiens, dan aturan desain (<code>DESIGN.md</code>) agar arah proyek tepat sasaran sejak hari pertama.</p></article>
-      <article class="card step rv tilt" style="--rd:.1s"><span class="tag">Langkah 02</span><h3>Build Dipercepat AI</h3><p>Kode, komponen, dan alur otomasi dirakit lebih cepat dengan ekosistem AI tanpa mengorbankan struktur.</p></article>
-      <article class="card step rv tilt" style="--rd:.2s"><span class="tag">Langkah 03</span><h3>Penyempurnaan &amp; Uji Coba</h3><p>Tata letak, micro-interaction, kontras, dan tampilan di HP diperiksa langsung sebelum rilis.</p></article>
+      <article class="card step rv tilt" style="--rd:.1s"><span class="tag">Langkah 02</span><h3>Perakitan Dipercepat AI</h3><p>Kode, komponen, dan alur otomasi dirakit lebih cepat dengan ekosistem AI tanpa mengorbankan struktur.</p></article>
+      <article class="card step rv tilt" style="--rd:.2s"><span class="tag">Langkah 03</span><h3>Sentuhan Akhir Manusia &amp; Uji Coba</h3><p>Tata letak, interaksi mikro, kontras, dan tampilan di HP diperiksa langsung sebelum rilis.</p></article>
     </div>
   </div>
 </section>
 
-<!-- SESI -->
-<section class="section" id="sesi" aria-labelledby="sesi-t">
+<!-- TEMPLATE & SESI -->
+<section class="section" id="sesi" aria-labelledby="tp-t">
   <div class="inner">
-    <div class="head rv"><p class="eyebrow">Sesi</p><h2 id="sesi-t" style="max-width:22ch">Mau ngulik sendiri? Mulai dari sini.</h2></div>
+    <div class="head rv"><p class="eyebrow">Untuk Kreator &amp; Pemula</p><h2 id="tp-t" style="max-width:22ch">Mau ngulik sendiri? Mulai dari sini.</h2></div>
     <div class="res" style="grid-template-columns:1fr">
-      <article class="card rc rv tilt" style="--rd:.1s"><span class="bdg lim">Slot Terbatas</span><h3>Sesi Bimbingan 1-on-1</h3><p>Pendampingan langsung via Zoom atau Google Meet, 60 sampai 90 menit, untuk merakit website pertama atau alur kerja AI dari nol tanpa buang waktu berjam-jam di tahap revisi.</p><a class="btn btn-pri" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20mau%20tanya%20jadwal%20sesi%20bimbingan." target="_blank" rel="noopener">Tanya Jadwal Sesi Bimbingan →</a></article>
+      <article class="card rc rv tilt" style="--rd:.1s"><span class="bdg lim">Slot Terbatas</span><h3>Sesi Bimbingan 1 lawan 1</h3><p>Pendampingan langsung via Zoom atau Google Meet, 60 sampai 90 menit, untuk merakit website pertama atau alur kerja AI dari nol tanpa buang waktu berjam-jam di tahap revisi.</p><a class="btn btn-pri" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20mau%20tanya%20jadwal%20sesi%20bimbingan." target="_blank" rel="noopener">Tanya Jadwal Sesi Bimbingan →</a></article>
     </div>
   </div>
 </section>
@@ -602,10 +609,10 @@ img,svg,canvas{max-width:100%}
   <div class="inner about">
     <div class="art rv">
       <span class="word" aria-hidden="true">R<br>•<br>C<br>O<br>D<br>E</span>
-      <div class="pcard" id="pcard"><div class="ptile"><img class="plogo" src="assets/plogo.webp" alt="Logo R•CODE Imagination" width="210" height="210" loading="lazy" decoding="async"><div class="pinfo"><p class="pname">R•CODE</p><p>Creative Technology Studio</p></div></div>
-        <div class="pfoot"><span class="stat">Online</span><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20mau%20diskusi%20proyek." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l9 6 9-6"/></svg>Hubungi Saya</a></div>
+      <div class="pcard" id="pcard"><div class="ptile"><img class="plogo" src="assets/plogo.webp" alt="Logo R•CODE Imagination" width="210" height="210"><div class="pinfo"><h3>R•CODE</h3><p>Studio Teknologi Kreatif</p></div></div>
+        <div class="pfoot"><span class="stat">Tersedia</span><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20mau%20diskusi%20proyek." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l9 6 9-6"/></svg>Hubungi Kami</a></div>
       </div>
-      <div class="stack" role="list" aria-label="Teknologi &amp; AI"><span role="listitem">Codex</span><span role="listitem">Google AI Studio</span><span role="listitem">Antigravity</span><span role="listitem">Web UI/UX</span><span role="listitem">AI Automation</span><span role="listitem">Motion Design</span></div>
+      <div class="stack" aria-label="Teknologi dan AI yang dipakai"><span>Codex</span><span>Google AI Studio</span><span>Antigravity</span><span>Web UI/UX</span><span>Otomasi AI</span><span>Desain Gerak</span></div>
     </div>
     <div class="ac rv" style="--rd:.1s">
       <p class="eyebrow">Tentang Kami</p>
@@ -627,12 +634,12 @@ img,svg,canvas{max-width:100%}
       <h2 id="kt-t">Punya masalah atau rencana yang ingin dibangun?</h2>
       <p class="intro">Ceritakan lewat WhatsApp. Kami bedah solusinya gratis, lalu mulai dikerjakan.</p>
       <div class="cflow" role="group" aria-label="Alur diskusi proyek"><span class="p">1. Ceritakan kebutuhan via WA</span><span class="a" aria-hidden="true">→</span><span class="p">2. Bedah solusi &amp; estimasi (Gratis)</span><span class="a" aria-hidden="true">→</span><span class="p">3. Eksekusi proyek</span></div>
-      <a class="btn btn-pri" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20mau%20diskusi%20proyek." target="_blank" rel="noopener">Mulai diskusi di WhatsApp <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m0 0-5-5m5 5-5 5"/></svg></a>
+      <a class="btn btn-pri" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20mau%20diskusi%20proyek." target="_blank" rel="noopener">Mulai diskusi di WhatsApp <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12m0 0-5-5m5 5-5 5"/></svg></a>
     </div>
     <nav class="dock" aria-label="Media sosial dan kontak">
-      <a href="https://www.instagram.com/rcode.imagination" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M17 7v.01"/></svg></a>
-      <a href="https://rcode-theta.vercel.app" target="_blank" rel="noopener" aria-label="Website rcode-theta.vercel.app"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
-      <a href="https://wa.me/6282319527214" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a4 4 0 0 1-1.8-1.8l.8-.8-1-2L9 9.500Z"/></svg></a>
+      <a href="https://www.instagram.com/rcode.imagination" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M17 7v.01"/></svg></a>
+      <a href="https://rcode-theta.vercel.app" target="_blank" rel="noopener" aria-label="Website rcode-theta.vercel.app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
+      <a href="https://wa.me/6282319527214" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a4 4 0 0 1-1.8-1.8l.8-.8-1-2L9 9.500Z"/></svg></a>
     </nav>
   </div>
 </section>
@@ -645,54 +652,59 @@ img,svg,canvas{max-width:100%}
     <a class="up" href="#home">Kembali ke atas <span aria-hidden="true">↑</span></a>
   </div>
   <div class="sig" aria-hidden="true">R•CODE</div>
-  <p class="legal">© 2026 R•CODE · Creative Technology Studio</p>
+  <p class="legal">© 2026 R•CODE · Studio Teknologi Kreatif</p>
 </footer>
 
 <script>
+document.body.classList.remove('no-js');
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LITE=document.documentElement.classList.contains('lite');
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
-/* cursor glow: hanya perangkat mouse, dibatasi satu update per frame */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  const glowEls=$$('.nav,.dock,.contact');let gx=0,gy=0,gq=false;
-  addEventListener('pointermove',e=>{gx=e.clientX;gy=e.clientY;if(gq)return;gq=true;
-    requestAnimationFrame(()=>{gq=false;document.body.style.setProperty('--mx',gx+'px');document.body.style.setProperty('--my',gy+'px');
-      glowEls.forEach(el=>{const r=el.getBoundingClientRect();el.style.setProperty('--sx',(gx-r.left)+'px');el.style.setProperty('--sy',(gy-r.top)+'px')})})},{passive:true});
-}
-/* refraksi SVG hanya di Chromium (Safari/Firefox memakai frost + saturate) */
-try{const b=(navigator.userAgentData&&navigator.userAgentData.brands||[]).some(x=>/Chromium/i.test(x.brand));if(b||(window.chrome&&!/Firefox/.test(navigator.userAgent)))document.documentElement.classList.add('lg-refract')}catch(_){}
+/* cursor glow (dibatasi satu kali per frame) */
+(function(){let ev=null,q=false;
+  addEventListener('pointermove',e=>{ev=e;if(q)return;q=true;requestAnimationFrame(()=>{q=false;
+    document.body.style.setProperty('--mx',ev.clientX+'px');document.body.style.setProperty('--my',ev.clientY+'px');
+    $$('.nav,.dock,.contact').forEach(el=>{const r=el.getBoundingClientRect();el.style.setProperty('--sx',(ev.clientX-r.left)+'px');el.style.setProperty('--sy',(ev.clientY-r.top)+'px')})})},{passive:true});
+})();
+/* refraksi SVG hanya di Chromium desktop (Safari/Firefox/perangkat ringan memakai frost + saturate) */
+try{if(!LITE){const b=(navigator.userAgentData&&navigator.userAgentData.brands||[]).some(x=>/Chromium/i.test(x.brand));if(b||(window.chrome&&!/Firefox/.test(navigator.userAgent)))document.documentElement.classList.add('lg-refract')}}catch(_){}
 
-/* mobile menu: Escape, klik di luar, dan fokus kembali ke tombol */
-const bg=$('#burger'),mn=$('#mnav');
-function setMenu(open,returnFocus){
-  mn.classList.toggle('open',open);
-  bg.setAttribute('aria-expanded',String(open));
+/* menu mobile: klik, Escape, klik di luar, fokus */
+const hd=$('header'),bg=$('#burger'),mn=$('#mnav');
+function setMenu(open,toBtn){
+  mn.classList.toggle('open',open);bg.setAttribute('aria-expanded',open);
   bg.setAttribute('aria-label',open?'Tutup menu navigasi':'Buka menu navigasi');
-  if(!open&&returnFocus)bg.focus();
+  if(!open&&toBtn)bg.focus();
 }
-if(bg&&mn){
-  bg.addEventListener('click',()=>setMenu(!mn.classList.contains('open')));
-  $$('a',mn).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('open'))setMenu(false,true)});
-  addEventListener('pointerdown',e=>{if(mn.classList.contains('open')&&!mn.contains(e.target)&&!bg.contains(e.target))setMenu(false)});
-}
+bg.addEventListener('click',e=>{const open=!mn.classList.contains('open');setMenu(open);if(open&&e.detail===0){const a=$('a',mn);a&&a.focus()}});
+$$('a',mn).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('open'))setMenu(false,hd.contains(document.activeElement))});
+document.addEventListener('pointerdown',e=>{if(mn.classList.contains('open')&&!hd.contains(e.target))setMenu(false)});
+hd.addEventListener('focusout',e=>{if(mn.classList.contains('open')&&e.relatedTarget&&!hd.contains(e.relatedTarget))setMenu(false)});
+matchMedia('(min-width:941px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 
 /* scroll reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
-document.body.classList.remove('no-js');
 
-/* active nav */
-const secs=['home','karya','layanan','cara','sesi','tentang'].map(id=>document.getElementById(id)).filter(Boolean);
+/* nav aktif: posisi bagian di-cache, dihitung ulang saat ukuran berubah, dan diperbarui sekali per frame */
+const secs=['home','karya','layanan','cara','sesi','tentang'].map(id=>document.getElementById(id));
 const navA=$$('#links a');
-let navQueued=false;
-function setActive(){const y=scrollY+200;let cur='home';for(const s of secs){if(s.offsetTop<=y)cur=s.id}
-  if(innerHeight+scrollY>=document.body.scrollHeight-4)cur='tentang';
-  navA.forEach(a=>{const on=a.getAttribute('href')==='#'+cur;if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
-function queueActive(){if(navQueued)return;navQueued=true;requestAnimationFrame(()=>{setActive();navQueued=false})}
-addEventListener('scroll',queueActive,{passive:true});setActive();
-
-/* pratinjau memakai tangkapan layar statis: tanpa iframe yang membebani halaman */
+let tops=[],docH=0,tick=false,last='';
+function measure(){tops=secs.map(s=>s.offsetTop);docH=document.documentElement.scrollHeight}
+function setActive(){
+  tick=false;let cur='home';const y=scrollY+200;
+  for(let i=0;i<secs.length;i++)if(tops[i]<=y)cur=secs[i].id;
+  if(innerHeight+scrollY>=docH-4)cur='tentang';
+  if(cur===last)return;last=cur;
+  navA.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+cur));
+}
+function remeasure(){measure();setActive()}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(setActive)}},{passive:true});
+addEventListener('resize',remeasure);addEventListener('load',remeasure);
+if('ResizeObserver' in window)new ResizeObserver(remeasure).observe(document.body);
+remeasure();
 
 /* skala diagram otomasi mengikuti lebar kartu */
 function fitPipe(){$$('.pwrap').forEach(w=>w.style.setProperty('--k',Math.min(1.6,w.clientWidth/340).toFixed(3)))}
@@ -706,68 +718,66 @@ fitPipe();addEventListener('resize',fitPipe);
   if(v.error||v.networkState===3)fallback();
   else setTimeout(()=>{if(v.networkState===3||v.readyState===0&&v.error)fallback()},4000);
   if(!RM)new IntersectionObserver(([e])=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()},{threshold:.4}).observe(v)})();
-/* pipeline demo */
-const outs=$$('.out'),msgs=['Database: 128 baris tersimpan otomatis','Dashboard: metrik diperbarui otomatis','Email: laporan harian terkirim 17.00'];let oi=1;
-function pipe(){outs.forEach((o,i)=>o.classList.toggle('on',i===oi));$('#pinfo').textContent=msgs[oi]}
-pipe();if(!RM)setInterval(()=>{oi=(oi+1)%3;pipe()},2400);
 
-/* 3D tilt for cards */
-if(!RM&&matchMedia('(hover:hover)').matches)$$('.tilt').forEach(c=>{
+/* demo alur otomasi: hanya berjalan saat terlihat; pembaca layar tidak diumumkan (aria-live="off") */
+const outs=$$('.out'),msgs=['Basis Data: 128 baris tersimpan otomatis','Dasbor: metrik diperbarui otomatis','Email: laporan harian terkirim 17.00'];let oi=1,pt=null;
+function pipe(){outs.forEach((o,i)=>o.classList.toggle('on',i===oi));$('#pinfo').textContent=msgs[oi]}
+pipe();
+if(!RM){const pw=$('.pipe');if(pw)new IntersectionObserver(([e])=>{clearInterval(pt);if(e.isIntersecting)pt=setInterval(()=>{oi=(oi+1)%3;pipe()},2400)}).observe(pw)}
+
+/* kemiringan 3D kartu (hanya mouse, tidak di perangkat ringan) */
+if(!RM&&!LITE&&matchMedia('(hover:hover)').matches)$$('.tilt').forEach(c=>{
   c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--sx',(e.clientX-r.left)+'px');c.style.setProperty('--sy',(e.clientY-r.top)+'px');c.style.transform=`perspective(1050px) rotateX(${(-y*3).toFixed(2)}deg) rotateY(${(x*3).toFixed(2)}deg)`});
   c.addEventListener('pointerleave',()=>{c.style.transform=''});
 });
 
-/* holographic profile card */
+/* kartu profil holografik */
 const pc=$('#pcard');
-if(pc&&!RM){pc.addEventListener('pointermove',e=>{const r=pc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;pc.style.setProperty('--px',x*100+'%');pc.style.setProperty('--py',y*100+'%');pc.style.setProperty('--ry',((x-.5)*16)+'deg');pc.style.setProperty('--rx',(-(y-.5)*16)+'deg')});
+if(pc&&!RM&&!LITE){pc.addEventListener('pointermove',e=>{const r=pc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;pc.style.setProperty('--px',x*100+'%');pc.style.setProperty('--py',y*100+'%');pc.style.setProperty('--ry',((x-.5)*16)+'deg');pc.style.setProperty('--rx',(-(y-.5)*16)+'deg')});
   pc.addEventListener('pointerleave',()=>{pc.style.setProperty('--rx','0deg');pc.style.setProperty('--ry','0deg');pc.style.setProperty('--px','50%');pc.style.setProperty('--py','50%')})}
 
-/* hero particle shape: adaptif, hemat daya, dan bisa dioperasikan keyboard */
+/* partikel hero: jumlah titik & DPR menyesuaikan perangkat, warna dibaca dari palet CSS */
 (function(){
-  const cv=$('#ptc');if(!cv)return;const ctx=cv.getContext('2d');if(!ctx)return;
-  const N=matchMedia('(max-width:760px)').matches?420:820;
-  let W,H,dpr;
+  const cv=$('#ptc'),ctx=cv.getContext('2d'),status=$('#ptc-status');
+  const N=(LITE||matchMedia('(max-width:760px)').matches)?560:1100;let W,H,dpr;
+  const names=['Bola','Cincin','Kubus','Heliks'];
   const shapes=[
-    n=>{const o=[];for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=i*2.399963;o.push([Math.cos(t)*r,y,Math.sin(t)*r])}return o},
-    n=>{const o=[];for(let i=0;i<n;i++){const u=i*2.399963*3,v=(i/n)*Math.PI*2*23.3,R=.72,r=.3;o.push([(R+r*Math.cos(v))*Math.cos(u),r*Math.sin(v),(R+r*Math.cos(v))*Math.sin(u)])}return o},
-    n=>{const o=[];for(let i=0;i<n;i++){const f=Math.floor(Math.random()*6),a=Math.random()*2-1,b=Math.random()*2-1,s=f%2?1:-1,p=[[s,a,b],[a,s,b],[a,b,s]][f%3];o.push(p.map(v=>v*.78))}return o},
-    n=>{const o=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2*5,y=(i/n)*2-1,r=.5+.2*Math.cos(t*2);o.push([Math.cos(t)*r*1.2,y*1.05,Math.sin(t)*r*1.2])}return o}
+    n=>{const o=[];for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=i*2.399963;o.push([Math.cos(t)*r,y,Math.sin(t)*r])}return o},                       // bola
+    n=>{const o=[];for(let i=0;i<n;i++){const u=i*2.399963*3,v=(i/n)*Math.PI*2*23.3,R=.72,r=.3;o.push([(R+r*Math.cos(v))*Math.cos(u),r*Math.sin(v)*1.0,(R+r*Math.cos(v))*Math.sin(u)])}return o}, // cincin
+    n=>{const o=[];for(let i=0;i<n;i++){const f=Math.floor(Math.random()*6),a=Math.random()*2-1,b=Math.random()*2-1,s=f%2?1:-1,p=[[s,a,b],[a,s,b],[a,b,s]][f%3];o.push(p.map(v=>v*.78))}return o}, // kubus
+    n=>{const o=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2*5,y=(i/n)*2-1,r=.5+.2*Math.cos(t*2);o.push([Math.cos(t)*r*1.2,y*1.05,Math.sin(t)*r*1.2])}return o}  // heliks
   ];
-  let cur=0,pts=shapes[0](N),pos=pts.map(p=>p.slice()),ax=0,ay=0,mx=-9,my=-9,over=false,vis=true;
-  const A=[52,229,160],B=[184,245,90],PAL=[];
-  for(let i=0;i<32;i++){const m=i/31;PAL.push(`rgb(${A[0]+(B[0]-A[0])*m|0},${A[1]+(B[1]-A[1])*m|0},${A[2]+(B[2]-A[2])*m|0})`)}
-  function size(){dpr=Math.min(devicePixelRatio||1,1.5);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);if(RM)draw()}
+  let cur=0,pts=shapes[0](N),pos=pts.map(p=>p.slice()),ax=0,ay=0,mx=-9,my=-9,over=false;
+  /* palet warna dihitung sekali (tanpa membuat string per partikel di tiap frame) */
+  const root=getComputedStyle(document.documentElement);
+  const rgb=(v,d)=>{const h=root.getPropertyValue(v).trim().replace('#','');return h.length>=6?[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)):d};
+  const A=rgb('--accent',[52,229,160]),B=rgb('--accent-2',[184,245,90]),L=24,pal=[];
+  for(let k=0;k<L;k++){const m=k/(L-1);pal.push(`rgba(${A[0]+(B[0]-A[0])*m|0},${A[1]+(B[1]-A[1])*m|0},${A[2]+(B[2]-A[2])*m|0},${(.25+.75*m).toFixed(2)})`)}
+  function size(){dpr=Math.min(devicePixelRatio||1,1.5);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
   size();addEventListener('resize',size);
-  if(!RM){
-    cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;over=true});
-    cv.addEventListener('pointerleave',()=>{over=false});
-  }
-  function next(){cur=(cur+1)%shapes.length;pts=shapes[cur](N);if(RM)draw()}
+  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;over=true});
+  cv.addEventListener('pointerleave',()=>{over=false});
+  function next(){cur=(cur+1)%shapes.length;pts=shapes[cur](N);if(status)status.textContent='Bentuk: '+names[cur]}
   cv.addEventListener('click',next);
-  cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
-  if(RM){ay=.65;ax=.15}
-  new IntersectionObserver(([e])=>{vis=e.isIntersecting},{threshold:0}).observe(cv);
-  function draw(){
+  cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();next()}});
+  let vis=true;new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(cv);
+  function frame(){
+    requestAnimationFrame(frame);if(!vis)return;
     ctx.clearRect(0,0,W,H);
+    ay+=RM?0:.006;ax=Math.sin(performance.now()/4000)*.25;
     const ca=Math.cos(ay),sa=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax),S=Math.min(W,H)*.36,c=W/2,d=H/2;
     for(let i=0;i<N;i++){
       const t=pts[i],p=pos[i];p[0]+=(t[0]-p[0])*.06;p[1]+=(t[1]-p[1])*.06;p[2]+=(t[2]-p[2])*.06;
       let x=p[0]*ca-p[2]*sa,z=p[0]*sa+p[2]*ca,y=p[1]*cx-z*sx;z=p[1]*sx+z*cx;
       const k=1.6/(2.2-z*.5);let X=c+x*S*k,Y=d+y*S*k;
-      if(over){const dx=X-mx,dy=Y-my,d2=dx*dx+dy*dy;if(d2<8100){const dd=Math.sqrt(d2)||1,f=(90-dd)/90*28;X+=dx/dd*f;Y+=dy/dd*f}}
-      const m=(z+1)/2;
-      ctx.globalAlpha=.25+.75*m;ctx.fillStyle=PAL[(m*31)|0]||PAL[31];ctx.beginPath();ctx.arc(X,Y,.8+1.5*m,0,6.283);ctx.fill();
+      if(over){const dx=X-mx,dy=Y-my,d2=dx*dx+dy*dy;if(d2<8100&&d2>0){const dd=Math.sqrt(d2),f=(90-dd)/90*28;X+=dx/dd*f;Y+=dy/dd*f}}
+      const m=(z+1)/2,idx=Math.max(0,Math.min(L-1,(m*(L-1)+.5)|0));
+      ctx.fillStyle=pal[idx];ctx.beginPath();ctx.arc(X,Y,.8+1.5*m,0,6.283);ctx.fill();
     }
-    ctx.globalAlpha=1;
   }
-  function frame(){
-    requestAnimationFrame(frame);
-    if(!vis||document.hidden)return;
-    if(!RM){ay+=.006;ax=Math.sin(performance.now()/4000)*.25}
-    draw();
-  }
-  if(RM)draw();else frame();
+  frame();
 })();
+
 </script>
 </body>
 </html>
