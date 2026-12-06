@@ -115,14 +115,14 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- karya ---------- */
-.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cs-grid>*,.fp>*,.story>*,.sv-grid>*,.sv-col>*,.flow>*,.res>*,.about>*{min-width:0}.cs-grid>*,.fp>*,.story>*,.sv-grid>*,.sv-col>*,.flow>*,.res>*,.about>*{min-width:0}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cs-grid>*,.fp>*,.story>*,.sv-grid>*,.sv-col>*,.flow>*,.res>*,.about>*{min-width:0}
 .card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(165deg,var(--bg-3),var(--bg-2) 45%,#101310);box-shadow:0 40px 80px -50px #000, inset 0 1px 0 rgba(255,255,255,.05);transform-style:preserve-3d;transition:transform .25s ease,border-color .25s}
 .card:hover{border-color:var(--line-2)}
 .cs{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:22px}
 .browser{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
 .bbar{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#ff6159}.dots i:nth-child(2){background:#ffc02f}.dots i:nth-child(3){background:var(--accent)}
-.url{flex:1;min-width:0;min-width:0;text-align:center;font:400 .78rem var(--mono);color:var(--muted);padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.04);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url{flex:1;min-width:0;text-align:center;font:400 .78rem var(--mono);color:var(--muted);padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.04);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .open{font:600 .78rem var(--sans);color:var(--accent);white-space:nowrap}
 .vp{position:relative;aspect-ratio:16/10;overflow:hidden;background:
    linear-gradient(135deg,var(--bg-3),var(--bg-2))}
@@ -305,7 +305,11 @@ footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);position
 .legal{text-align:center;padding:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 .up span{color:var(--accent)}
 
-.cs-grid.sp{margin-top:clamp(48px,7vw,76px)}
+.cs-grid.sp{margin-top:20px}
+.subhead{margin:clamp(56px,8vw,88px) 0 clamp(24px,4vw,36px)}
+.subhead h3{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:700;max-width:22ch}
+.subhead .intro{margin-top:14px}
+#apps{margin-top:0}
 
 /* ============ LIQUID GLASS (acuan skill liquid-glass2: frost + saturate, rim light, specular mengikuti kursor, refraksi) ============ */
 :root{
@@ -451,7 +455,7 @@ img,svg,canvas{max-width:100%}
     <div class="head rv">
       <p class="eyebrow">Karya Pilihan</p>
       <h2 id="karya-t">Proyek yang lahir dari masalah sehari-hari.</h2>
-      <p class="intro">Dari website bisnis, sistem otomasi operasional, sampai produksi visual. Pola tiap karya: masalah nyata, hasil yang bisa dicoba, lalu satu tombol untuk memesan yang serupa.</p>
+      <p class="intro">Dari website bisnis, web aplikasi operasional, sampai produksi visual. Pola tiap karya: masalah nyata, hasil yang bisa dicoba, lalu satu tombol untuk memesan yang serupa.</p>
     </div>
 
 
@@ -480,52 +484,71 @@ img,svg,canvas{max-width:100%}
       </article></div>
     </div>
 
-    <!-- Aplikasi SPJ -->
-    <div class="fp rv" data-cat="eksperimen">
-      <div class="fp-info">
-        <div class="labels"><span class="lbl concept">Concept Design</span><span class="lbl">Sistem</span></div>
-        <p class="type">Sistem Otomasi</p>
-        <h3>Aplikasi SPJ Upah Harian</h3>
-        <p class="n"><b>Masalah:</b> rekap upah tenaga harian (HOK) dihitung manual dan rawan salah.</p>
-        <p class="n"><b>Hasil:</b> input sekali, total upah dan laporan terhitung otomatis.</p>
-      </div>
-      <div class="pv tilt"><div class="mock" aria-hidden="true">
-        <div class="mk-top"><span>spj-upah-harian</span><span>Desember 2026</span></div>
-        <div class="mk-grid"><div class="mk-c"><small>Pekerja</small><strong>12</strong></div><div class="mk-c"><small>Total HOK</small><strong>186</strong></div><div class="mk-c"><small>Total Upah</small><strong style="color:var(--accent)">Rp 18,6 jt</strong></div></div>
-        <div class="bars"><i style="--h:55%;--d:0s"></i><i style="--h:80%;--d:.3s"></i><i style="--h:45%;--d:.6s"></i><i style="--h:95%;--d:.9s"></i><i style="--h:65%;--d:1.2s"></i><i style="--h:75%;--d:1.5s"></i><i style="--h:50%;--d:1.8s"></i></div>
-        <span class="mk-lab">// data contoh</span>
-      </div></div>
-    </div>
-
-    <!-- Editor baju -->
-    <div class="fp rev rv" data-cat="desain">
-      <div class="fp-info">
-        <div class="labels"><span class="lbl concept">Concept Design</span><span class="lbl">Sistem dan desain</span></div>
-        <p class="type">Web Aplikasi</p>
-        <h3>Editor Desain Baju Sekolah</h3>
-        <p class="n"><b>Masalah:</b> pelanggan sulit membayangkan seragam sebelum dipesan.</p>
-        <p class="n"><b>Hasil:</b> warna, variasi, logo, dan lengan bisa diganti langsung.</p>
-      </div>
-      <div class="pv tilt"><div class="mock">
-        <div class="mk-top"><span>editor-seragam</span><span>klik warna untuk mencoba</span></div>
-        <div class="tee">
-          <svg viewBox="0 0 200 190" aria-label="Pratinjau seragam"><path id="shirt" d="M70 12 54 18 8 52l22 36 22-12v100h96V76l22 12 22-36-46-34-16-6c-4 14-16 22-30 22S74 26 70 12Z" fill="#34e5a0" stroke="rgba(255,255,255,.35)" stroke-width="2" style="transition:fill .3s"/><path id="sleeve" d="M8 52l22 36 22-12V30L8 52Zm184 0-22 36-22-12V30l44 22Z" fill="#b8f55a" opacity=".9" style="transition:fill .3s"/><circle cx="100" cy="78" r="13" fill="rgba(8,19,11,.75)"/><text x="100" y="83" text-anchor="middle" font-size="13" font-weight="800" fill="#effaf3" font-family="Sora,sans-serif">R</text></svg>
-          <div><small class="mk-lab" style="margin:0">Badan</small><div class="sw" id="swBody"></div><small class="mk-lab">Lengan</small><div class="sw" id="swSleeve"></div></div>
-        </div>
-      </div></div>
-    </div>
-
-    <!-- Restoran + SMK -->
+    <!-- Resto & Cafe + Profil Sekolah -->
     <div class="cs-grid sp">
-      <div class="rv" data-cat="karya"><article class="card cs tilt" style="height:100%">
-        <div class="labels"><span class="lbl concept">Concept Design</span><span class="lbl">Website • F&amp;B</span></div>
-        <h3>Restoran Lezat</h3>
-        <p class="d"><b>Masalah:</b> pelanggan bingung memilih menu lalu memesan. <b>Hasil:</b> menu responsif di HP, pesanan langsung ke WhatsApp.</p>
+      <div class="rv" data-cat="karya" style="--rd:0.05s"><article class="card cs tilt">
+        <a class="browser" href="https://urban-cafe2.vercel.app" target="_blank" rel="noopener" aria-label="Buka live preview Urban Cafe">
+          <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">urban-cafe2.vercel.app</span><span class="open">Live Preview ↗</span></div>
+          <div class="vp" data-src="https://urban-cafe2.vercel.app"><span class="fb">memuat pratinjau…</span></div>
+        </a>
+        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Website • Resto &amp; Cafe</span></div>
+        <h3>Urban Cafe — Website Resto &amp; Cafe</h3>
+        <p class="d"><b>Masalah:</b> pelanggan bingung memilih menu lalu memesan. <b>Hasil:</b> menu responsif di HP dan mudah dibuka dari mana saja.</p>
+        <div class="row"><a class="btn btn-pri" href="https://urban-cafe2.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Urban%20Cafe%20dan%20tertarik%20bikin%20website%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
       </article></div>
-      <div class="rv" data-cat="desain" style="--rd:.08s"><article class="card cs tilt" style="height:100%">
+      <div class="rv" data-cat="desain" style="--rd:.12s"><article class="card cs tilt" style="height:100%">
         <div class="labels"><span class="lbl concept">Concept Design</span><span class="lbl">Website • Pendidikan</span></div>
         <h3>Profil Sekolah</h3>
         <p class="d"><b>Masalah:</b> profil sekolah terlihat biasa dan tidak berkesan. <b>Hasil:</b> hero sinematik, animasi scroll, galeri lightbox.</p>
+      </article></div>
+    </div>
+
+    <!-- Web Aplikasi -->
+    <div class="subhead rv">
+      <p class="eyebrow">Web Aplikasi</p>
+      <h3>Sudah dipakai, bukan sekadar contoh.</h3>
+      <p class="intro">Empat aplikasi web yang sudah berjalan. Buka langsung dan coba sendiri.</p>
+    </div>
+    <div class="cs-grid" id="apps">
+      <div class="rv" data-cat="karya" style="--rd:0.05s"><article class="card cs tilt">
+        <a class="browser" href="https://konveksipro01.vercel.app" target="_blank" rel="noopener" aria-label="Buka live preview Kalkulator Konveksi">
+          <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">konveksipro01.vercel.app</span><span class="open">Live Preview ↗</span></div>
+          <div class="vp" data-src="https://konveksipro01.vercel.app"><span class="fb">memuat pratinjau…</span></div>
+        </a>
+        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Web Aplikasi • Konveksi</span></div>
+        <h3>Kalkulator Konveksi</h3>
+        <p class="d"><b>Masalah:</b> hitung biaya dan harga produksi konveksi masih manual dan rawan selisih. <b>Hasil:</b> input sekali, estimasi biaya dan harga terhitung otomatis.</p>
+        <div class="row"><a class="btn btn-pri" href="https://konveksipro01.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Kalkulator%20Konveksi%20dan%20tertarik%20bikin%20aplikasi%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
+      </article></div>
+      <div class="rv" data-cat="karya" style="--rd:0.12s"><article class="card cs tilt">
+        <a class="browser" href="https://zgstudio.vercel.app" target="_blank" rel="noopener" aria-label="Buka live preview Editor Desain Baju Sekolah">
+          <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">zgstudio.vercel.app</span><span class="open">Live Preview ↗</span></div>
+          <div class="vp" data-src="https://zgstudio.vercel.app"><span class="fb">memuat pratinjau…</span></div>
+        </a>
+        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Web Aplikasi • Desain</span></div>
+        <h3>Editor Desain Baju Sekolah</h3>
+        <p class="d"><b>Masalah:</b> pelanggan sulit membayangkan seragam sebelum dipesan. <b>Hasil:</b> warna, variasi, logo, dan lengan bisa diganti langsung.</p>
+        <div class="row"><a class="btn btn-pri" href="https://zgstudio.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Editor%20Desain%20Baju%20Sekolah%20dan%20tertarik%20bikin%20aplikasi%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
+      </article></div>
+      <div class="rv" data-cat="karya" style="--rd:0.05s"><article class="card cs tilt">
+        <a class="browser" href="https://dtfstudio.vercel.app" target="_blank" rel="noopener" aria-label="Buka live preview Studio Sablon DTF">
+          <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">dtfstudio.vercel.app</span><span class="open">Live Preview ↗</span></div>
+          <div class="vp" data-src="https://dtfstudio.vercel.app"><span class="fb">memuat pratinjau…</span></div>
+        </a>
+        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Web Aplikasi • Sablon</span></div>
+        <h3>Studio Sablon DTF</h3>
+        <p class="d"><b>Masalah:</b> menyiapkan desain sablon DTF memakan waktu dan bolak-balik revisi. <b>Hasil:</b> desain disusun dan dilihat hasilnya langsung di browser.</p>
+        <div class="row"><a class="btn btn-pri" href="https://dtfstudio.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Studio%20Sablon%20DTF%20dan%20tertarik%20bikin%20aplikasi%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
+      </article></div>
+      <div class="rv" data-cat="karya" style="--rd:0.12s"><article class="card cs tilt">
+        <a class="browser" href="https://spjhoktonra.vercel.app" target="_blank" rel="noopener" aria-label="Buka live preview Aplikasi SPJ Upah Harian">
+          <div class="bbar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">spjhoktonra.vercel.app</span><span class="open">Live Preview ↗</span></div>
+          <div class="vp" data-src="https://spjhoktonra.vercel.app"><span class="fb">memuat pratinjau…</span></div>
+        </a>
+        <div class="labels"><span class="lbl live">Live</span><span class="lbl">Web Aplikasi • Sistem</span></div>
+        <h3>Aplikasi SPJ Upah Harian</h3>
+        <p class="d"><b>Masalah:</b> rekap upah tenaga harian (HOK) dihitung manual dan rawan salah. <b>Hasil:</b> input sekali, total upah dan laporan terhitung otomatis.</p>
+        <div class="row"><a class="btn btn-pri" href="https://spjhoktonra.vercel.app" target="_blank" rel="noopener">Buka Website →</a><a class="btn" href="https://wa.me/6282319527214?text=Halo%20R%E2%80%A2CODE%2C%20saya%20lihat%20Aplikasi%20SPJ%20Upah%20Harian%20dan%20tertarik%20bikin%20aplikasi%20serupa." target="_blank" rel="noopener">Pesan Sistem Serupa</a></div>
       </article></div>
     </div>
 
@@ -703,15 +726,10 @@ function fit(){$$('.vp').forEach(v=>{const f=$('iframe',v);if(f)f.style.transfor
 $$('.vp').forEach(v=>{
   const io2=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io2.disconnect();
     const f=document.createElement('iframe');f.src=v.dataset.src;f.title='Pratinjau '+v.dataset.src;f.loading='lazy';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.referrerPolicy='no-referrer';
-    f.addEventListener('load',()=>{f.classList.add('ok');const fb=$('.fb',v);fb&&fb.remove()});v.prepend(f);fit()},{rootMargin:'200px'});
+    f.addEventListener('load',()=>{f.classList.add('ok');const fb=$('.fb',v);fb&&fb.remove()});v.prepend(f);fit();setTimeout(()=>{const fb=$('.fb',v);if(fb)fb.textContent='Pratinjau tidak tersedia. Klik untuk membuka situs.'},8000)},{rootMargin:'200px'});
   io2.observe(v);
 });
 addEventListener('resize',fit);
-
-/* seragam editor */
-const cols=['#34e5a0','#b8f55a','#effaf3','#0f5c3a','#ffb454','#6cb8ff'];
-function swatches(id,target,def){const w=$(id);cols.forEach(c=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--c',c);b.setAttribute('aria-label','Warna '+c);b.setAttribute('aria-pressed',c===def);b.onclick=()=>{$$('button',w).forEach(x=>x.setAttribute('aria-pressed',x===b));$(target).setAttribute('fill',c)};w.appendChild(b)})}
-swatches('#swBody','#shirt','#34e5a0');swatches('#swSleeve','#sleeve','#b8f55a');
 
 /* skala diagram otomasi mengikuti lebar kartu */
 function fitPipe(){$$('.pwrap').forEach(w=>w.style.setProperty('--k',Math.min(1.6,w.clientWidth/340).toFixed(3)))}
