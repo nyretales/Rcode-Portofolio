@@ -42,6 +42,8 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 code{font:500 .85em var(--mono);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+*{-webkit-tap-highlight-color:transparent}
+canvas:focus,canvas:focus-visible{outline:none}
 .skip-link{position:absolute;left:-999px;top:10px;background:var(--accent);color:var(--ink);padding:10px 16px;border-radius:10px;z-index:100;font-weight:600}
 .skip-link:focus{left:12px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -102,7 +104,7 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 .folder::before{content:"";position:absolute;inset:4px 0 0;border-radius:4px 4px 5px 5px;background:linear-gradient(180deg,var(--accent-2),var(--accent))}
 .folder::after{content:"";position:absolute;left:0;top:0;width:11px;height:6px;border-radius:3px 3px 0 0;background:var(--accent)}
 .hero-art{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:center}
-.hero-art canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+.hero-art canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none}
 .hint{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font:500 .76rem var(--mono);color:var(--muted);letter-spacing:.04em;white-space:nowrap;opacity:.8}
 @media(max-width:940px){.hero{min-height:0}.hero-grid{grid-template-columns:1fr;gap:8px}.hero-art{max-width:min(340px,78vw);order:-1;margin:0 auto}.hero h1{max-width:none}}
 
@@ -196,7 +198,8 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 .feat svg{flex:none;width:20px;height:20px;padding:3px;margin-top:2px;border-radius:50%;border:1px solid var(--line-2);color:var(--accent);background:rgba(52,229,160,.08)}
 .lnk{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;font-size:.95rem;transition:gap .2s}
 .lnk:hover{gap:14px}.lnk svg{width:16px;height:16px}
-.sv-web .vis{aspect-ratio:16/10;padding:16px}
+.sv-web .vis{aspect-ratio:16/10;padding:0}
+.vis-web .vp{position:absolute;inset:0;aspect-ratio:auto}.vis-web .vp::after{display:none}
 .wire{display:grid;gap:10px;height:100%}
 .wire div{border-radius:10px;background:rgba(120,255,190,.07);border:1px solid var(--line);position:relative;overflow:hidden}
 .wire div::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(52,229,160,.28),transparent 70%);transform:translateX(-100%);animation:sh 3.6s infinite;animation-delay:var(--d,0s)}
@@ -209,15 +212,15 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 .pwrap{position:relative;width:100%;height:calc(200px*var(--k,1));overflow:hidden}
 .pcanvas{position:absolute;left:0;top:0;width:340px;height:200px;transform:scale(var(--k,1));transform-origin:0 0}
 .pcanvas svg{position:absolute;inset:0;width:100%;height:100%}
-.st{position:absolute;top:50%;transform:translateY(-50%);width:23%;text-align:center}
-.st .c{border:1px solid var(--line-2);border-radius:12px;padding:9px 4px;background:var(--bg-3)}
-.st .c small{display:block;font:500 .56rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.st .c span{font:600 .72rem var(--disp)}
-.st em{display:block;font:400 .56rem var(--mono);color:var(--muted);margin-top:6px;font-style:normal}
-.s1{left:0}.s2{left:30%}.s3{left:59%;width:20%}
-.out{position:absolute;right:0;width:19%;transform:translateY(-50%);border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font:500 .6rem var(--mono);color:var(--muted);background:var(--bg-2);transition:.3s}
+.st{position:absolute;top:63px;width:66px}
+.st .c{height:54px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:12px;padding:0 3px;background:var(--bg-3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center}
+.st .c small{display:block;font:500 .5rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.st .c span{display:block;font:600 .68rem/1 var(--disp)}
+.st em{position:absolute;top:61px;left:50%;width:84px;transform:translateX(-50%);display:block;font:400 .52rem/1.45 var(--mono);color:var(--muted);text-align:center;font-style:normal}
+.s1{left:4px}.s2{left:92px}.s3{left:180px}
+.out{position:absolute;left:270px;width:70px;height:26px;box-sizing:border-box;display:grid;place-items:center;transform:translateY(-50%);border:1px solid var(--line);border-radius:10px;text-align:center;font:500 .58rem/1 var(--mono);color:var(--muted);background:var(--bg-2);transition:.3s}
 .out.on{border-color:var(--accent);color:var(--text);background:rgba(52,229,160,.12);box-shadow:0 0 22px -6px var(--accent)}
-.o1{top:18%}.o2{top:50%}.o3{top:82%}
+.o1{top:28px}.o2{top:90px}.o3{top:152px}
 .info{margin:12px 6px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:400 .72rem var(--mono);color:var(--muted);display:flex;gap:10px;min-height:42px;align-items:center}
 .info i{color:var(--accent);font-style:normal}
 .dash{stroke-dasharray:4 4;animation:dash 1.2s linear infinite}
@@ -556,7 +559,7 @@ img,svg,canvas{max-width:100%}
     <div class="sv-grid">
       <div class="sv-col">
         <article class="card sv sv-web rv tilt">
-          <div class="vis" aria-hidden="true"><div class="wire w1"><div class="n"></div><div style="--d:.4s"></div><div class="row2"><div style="--d:.8s"></div><div style="--d:1.2s"></div><div style="--d:1.6s"></div></div></div></div>
+          <div class="vis vis-web"><div class="vp" data-src="https://nyretales.github.io/rcode"><span class="fb">memuat pratinjau…</span></div></div>
           <h3>Pembuatan Website Berkarakter</h3>
           <p>Profil bisnis, landing page, dan web aplikasi yang cepat, responsif di HP, serta punya identitas visual kuat, jauh dari kesan template pasaran.</p>
           <ul class="feat">
@@ -571,10 +574,10 @@ img,svg,canvas{max-width:100%}
         <article class="card sv rv tilt" style="--rd:.08s">
           <div class="vis pipe" role="group" aria-label="Alur otomasi kerja">
             <div class="pwrap"><div class="pcanvas">
-              <svg viewBox="0 0 350 200" fill="none" aria-hidden="true" preserveAspectRatio="none"><g class="dash" stroke="rgba(120,255,190,.4)" stroke-width="1.5"><path d="M80 100H103"/><path d="M190 100H206"/><path d="M260 100C275 100 275 36 283 36"/><path d="M260 100H283"/><path d="M260 100C275 100 275 164 283 164"/></g></svg>
-              <div class="st s1"><div class="c"><small>Input</small><span>Data</span></div><em>form · sheet · api</em></div>
-              <div class="st s2"><div class="c"><small>Processing</small><span>Transform</span></div><em>clean · hitung</em></div>
-              <div class="st s3"><div class="c"><small>Routing</small><span>Logic</span></div><em>filter · kirim</em></div>
+              <svg viewBox="0 0 340 200" fill="none" aria-hidden="true"><g class="dash" stroke="rgba(120,255,190,.45)" stroke-width="1.5" stroke-linecap="round"><path d="M70 90H92"/><path d="M158 90H180"/><path d="M246 90C258 90 258 28 270 28"/><path d="M246 90H270"/><path d="M246 90C258 90 258 152 270 152"/></g></svg>
+              <div class="st s1"><div class="c"><small>Input</small><span>Data</span></div><em>form · sheet<br>· api</em></div>
+              <div class="st s2"><div class="c"><small>Processing</small><span>Transform</span></div><em>clean<br>· hitung</em></div>
+              <div class="st s3"><div class="c"><small>Routing</small><span>Logic</span></div><em>filter<br>· kirim</em></div>
               <div class="out o1" data-o="0">Database</div><div class="out o2" data-o="1">Dashboard</div><div class="out o3" data-o="2">Email</div>
             </div></div>
             <div class="info" aria-live="polite"><i>›</i><span id="pinfo">Dashboard: metrik diperbarui otomatis</span></div>
@@ -716,6 +719,11 @@ fitPipe();addEventListener('resize',fitPipe);
 
 /* video showcase: putar saat terlihat (senyap), jeda saat keluar layar */
 (function(){const v=$('#showVid');if(!v)return;
+  /* bila file video tidak ditemukan, tampilkan poster statis (tanpa ikon gambar rusak) */
+  let fell=false;function fallback(){if(fell)return;fell=true;const p=v.getAttribute('poster');if(!p)return;const im=new Image();im.src=p;im.alt=v.getAttribute('aria-label')||'';im.style.cssText='display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:calc(var(--r) - 8px);background:#000';v.replaceWith(im)}
+  v.addEventListener('error',fallback,true);
+  if(v.error||v.networkState===3)fallback();
+  else setTimeout(()=>{if(v.networkState===3||v.readyState===0&&v.error)fallback()},4000);
   if(!RM)new IntersectionObserver(([e])=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()},{threshold:.4}).observe(v)})();
 /* pipeline demo */
 const outs=$$('.out'),msgs=['Database: 128 baris tersimpan otomatis','Dashboard: metrik diperbarui otomatis','Email: laporan harian terkirim 17.00'];let oi=1;
