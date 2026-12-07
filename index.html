@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"R•CODE","alternateName":"R•CODE Imagination","description":"Studio teknologi kreatif: website berkarakter, otomasi kerja dengan AI, dan visual bergerak.","url":"https://rcode-theta.vercel.app/","logo":"https://rcode-theta.vercel.app/assets/mark.webp","image":"https://rcode-theta.vercel.app/assets/og-cover.jpg","telephone":"+6282319527214","areaServed":"ID","availableLanguage":"id","contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+6282319527214","availableLanguage":"id","url":"https://wa.me/6282319527214"},"sameAs":["https://www.instagram.com/rcode.imagination","https://wa.me/6282319527214"]}
 </script>
-<script>(function(){try{var d=document.documentElement,n=navigator,c=matchMedia('(pointer:coarse)').matches,l=(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2);if(c||l)d.classList.add('lite')}catch(e){}})()</script>
+<script>(function(){try{var d=document.documentElement,n=navigator,c=matchMedia('(pointer:coarse)').matches,l=(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2);if(c||l)d.classList.add('lite');if(l)d.classList.add('low')}catch(e){}})()</script>
 <link rel="icon" type="image/webp" href="assets/mark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,7 +130,7 @@ header{position:fixed;inset:16px 0 auto;z-index:50}
 
 /* ---------- karya ---------- */
 .cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cs-grid>*,.story>*,.sv-grid>*,.sv-col>*,.flow>*,.res>*,.about>*{min-width:0}
-.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(165deg,var(--bg-3),var(--bg-2) 45%,var(--bg));box-shadow:0 40px 80px -50px #000, inset 0 1px 0 rgba(255,255,255,.05);transform-style:preserve-3d;transition:transform .25s ease,border-color .25s}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(165deg,var(--bg-3),var(--bg-2) 45%,var(--bg));box-shadow:0 40px 80px -50px #000, inset 0 1px 0 rgba(255,255,255,.05);transition:transform .25s ease,border-color .25s}
 .card:hover{border-color:var(--line-2)}
 .cs{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:22px}
 .browser{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
@@ -283,14 +283,15 @@ footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);position
 
 /* ============ LIQUID GLASS (acuan skill liquid-glass2: frost + saturate, rim light, specular mengikuti kursor, refraksi) ============ */
 :root{
-  --lg-blur:16px;--lg-sat:170%;
-  --lg-tint:rgba(24,33,26,.5);
+  --lg-blur:3px;--lg-sat:130%;
+  --lg-tint:rgba(24,33,26,.16);
   --lg-tint-2:rgba(255,255,255,.05);
   --lg-edge:rgba(190,255,215,.17);
   --lg-hi:rgba(255,255,255,.30);
   --lg-shadow:0 18px 44px -22px rgba(0,0,0,.75);
 }
 .ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ambient::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,19,16,.25),rgba(16,19,16,.45)),url('https://images.unsplash.com/photo-1685871286419-58e4fc0de8e1?fm=jpg&q=65&w=900&h=1800&fit=crop') center/cover no-repeat}
 .ambient i{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 66%);animation:drift var(--t) ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(var(--dx),var(--dy),0) scale(1.15)}}
 
@@ -322,15 +323,35 @@ footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);position
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .nav,.mnav,.card,.badge,.dock,.contact,.more,.pcard{background:rgba(22,30,24,.92)}
 }
-@media(prefers-reduced-transparency:reduce){
-  .nav,.mnav,.card,.badge,.dock,.contact,.more,.pcard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#161d17}
-}
+/* (aturan prefers-reduced-transparency dihapus: membuat kartu/navbar solid padahal kartu video tidak) */
 
 /* ============ MODE RINGAN: layar sentuh / perangkat low-end (kelas .lite dari skrip di <head>) ============ */
 .lite{--lg-tint:rgba(22,30,24,.9)}
+.lite:not(.low){--lg-tint:rgba(22,30,24,.2)}
+.lite:not(.low) :is(.card,.vid,.badge,.dock,.contact,.more,.pcard){-webkit-backdrop-filter:blur(3px) saturate(130%);backdrop-filter:blur(3px) saturate(130%)}
 .lite :is(.nav,.mnav,.card,.vid,.badge,.dock,.contact,.more,.pcard){-webkit-backdrop-filter:none;backdrop-filter:none}
 .lite .ambient i,.lite .sweep,.lite .spark{animation:none}
 .lite .card{transform-style:flat}
+
+/* ============ LIQUID GLASS (WebGL, dari skill liquid-glass) ============
+   Kanvas menggambar latar + lensa kaca; DOM hanya memberi teks/ikon di atasnya.
+   Tanpa WebGL / perangkat ringan / reduced-transparency, CSS kaca di atas tetap dipakai (kelas no-webgl / lite). */
+#glassCanvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+body.glass-on::before,body.glass-on .ambient{display:none}
+body.glass-on :is(.card,.vid,.badge,.dock,.contact,.more,.pcard){
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.012) 42%,transparent);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 22px 50px -26px rgba(0,0,0,.8)}
+body.glass-on .contact{background:radial-gradient(70% 90% at 50% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),linear-gradient(145deg,rgba(255,255,255,.07),transparent 45%)}
+body.glass-on :is(.card,.dock,.contact,.more,.nav)::before{display:none}
+/* navigasi melayang di atas konten yang di-scroll: tetap diburamkan agar teks di bawahnya tidak mengganggu */
+body.glass-on :is(.nav,.mnav){
+  background:linear-gradient(145deg,rgba(255,255,255,.08),transparent 55%),color-mix(in srgb,var(--bg) 14%,transparent);
+  -webkit-backdrop-filter:blur(6px) saturate(140%);backdrop-filter:blur(6px) saturate(140%)}
+body.glass-on .mnav{background:linear-gradient(145deg,rgba(255,255,255,.08),transparent 50%),color-mix(in srgb,var(--bg) 82%,transparent)}
+/* elemen kecil di dalam panel kaca */
+body.glass-on :is(.btn:not(.btn-pri),.lbl,.url,.stack span,.cflow .p,.dock a,.burger,.feat,.sv .vis,.out,.info,.st .c){background-color:rgba(255,255,255,.045)}
 
 /* ============ RESPONSIF: semua gadget ============ */
 header{top:max(12px,env(safe-area-inset-top))}
@@ -377,7 +398,8 @@ img,svg,canvas{max-width:100%}
 }
 </style>
 </head>
-<body class="no-js">
+<body class="no-js" data-theme="dark">
+<canvas id="glassCanvas" aria-hidden="true"></canvas>
 <div class="ambient" aria-hidden="true"><i style="--s:62vmax;--x:-18%;--y:-12%;--c:color-mix(in srgb,var(--accent) 24%,transparent);--dx:12vmax;--dy:14vmax;--t:24s"></i><i style="--s:52vmax;--x:60%;--y:28%;--c:color-mix(in srgb,var(--accent-2) 14%,transparent);--dx:-10vmax;--dy:12vmax;--t:28s"></i><i style="--s:72vmax;--x:6%;--y:68%;--c:color-mix(in srgb,var(--deep) 50%,transparent);--dx:14vmax;--dy:-10vmax;--t:32s"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".011 .019" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <a class="skip-link" href="#main">Lewati ke konten</a>
@@ -655,6 +677,20 @@ img,svg,canvas{max-width:100%}
   <p class="legal">© 2026 R•CODE · Studio Teknologi Kreatif</p>
 </footer>
 
+<script src="assets/glass-backdrop.js"></script>
+<script>
+/* tandai panel kaca; perangkat ringan / reduced-transparency tidak memakai WebGL */
+(function(){var d=document,c=d.getElementById('glassCanvas');
+  if(d.documentElement.classList.contains('lite')||matchMedia('(prefers-reduced-transparency:reduce)').matches){c&&c.remove();return}
+  var q=function(sel,fn){d.querySelectorAll(sel).forEach(fn)};
+  q('.card,.vid,.badge,.dock,.contact,.more,.pcard',function(e){e.setAttribute('data-glass','')});
+  q('.card,.vid,.pcard',function(e){e.setAttribute('data-glass-hot','')});
+  q('.badge',function(e){e.setAttribute('data-glass-strength','.4')});
+  q('.dock',function(e){e.setAttribute('data-glass-strength','.5')});
+  q('.nav,.mnav',function(e){e.setAttribute('data-glass','');e.setAttribute('data-glass-top','');e.setAttribute('data-glass-strength','.6')});
+})();
+</script>
+<script src="assets/glass.js"></script>
 <script>
 document.body.classList.remove('no-js');
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -668,7 +704,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
     $$('.nav,.dock,.contact').forEach(el=>{const r=el.getBoundingClientRect();el.style.setProperty('--sx',(ev.clientX-r.left)+'px');el.style.setProperty('--sy',(ev.clientY-r.top)+'px')})})},{passive:true});
 })();
 /* refraksi SVG hanya di Chromium desktop (Safari/Firefox/perangkat ringan memakai frost + saturate) */
-try{if(!LITE){const b=(navigator.userAgentData&&navigator.userAgentData.brands||[]).some(x=>/Chromium/i.test(x.brand));if(b||(window.chrome&&!/Firefox/.test(navigator.userAgent)))document.documentElement.classList.add('lg-refract')}}catch(_){}
+try{if(!LITE&&!document.getElementById('glassCanvas')){const b=(navigator.userAgentData&&navigator.userAgentData.brands||[]).some(x=>/Chromium/i.test(x.brand));if(b||(window.chrome&&!/Firefox/.test(navigator.userAgent)))document.documentElement.classList.add('lg-refract')}}catch(_){}
 
 /* menu mobile: klik, Escape, klik di luar, fokus */
 const hd=$('header'),bg=$('#burger'),mn=$('#mnav');
@@ -685,7 +721,7 @@ hd.addEventListener('focusout',e=>{if(mn.classList.contains('open')&&e.relatedTa
 matchMedia('(min-width:941px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 
 /* scroll reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);window.LiquidGlass&&LiquidGlass.refresh(60)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
 /* nav aktif: posisi bagian di-cache, dihitung ulang saat ukuran berubah, dan diperbarui sekali per frame */
@@ -700,11 +736,30 @@ function setActive(){
   if(cur===last)return;last=cur;
   navA.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+cur));
 }
-function remeasure(){measure();setActive()}
+function remeasure(){measure();setActive();window.__lgSync&&window.__lgSync()}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(setActive)}},{passive:true});
 addEventListener('resize',remeasure);addEventListener('load',remeasure);
 if('ResizeObserver' in window)new ResizeObserver(remeasure).observe(document.body);
 remeasure();
+
+/* liquid glass WebGL: latar bergerak mengikuti scroll (parallax), kanvas dirender saat tata letak berubah */
+function startGlass(){
+  const LG=window.LiquidGlass;if(!LG||!LG.available||!window.GLASS_BACKDROP)return;
+  document.body.classList.add('glass-on');
+  const sync=()=>{const vh=innerHeight,H=vh*3,max=Math.max(1,document.documentElement.scrollHeight-vh);
+    LG.setScreen(innerWidth,H);LG.setWindowPos(0,Math.min(1,scrollY/max)*(H-vh))};
+  window.__lgSync=sync;
+  const SRC='https://images.unsplash.com/photo-1685871286419-58e4fc0de8e1?fm=jpg&q=70&w=1200&h=2400&fit=crop';
+  LG.setBackdrop({dataUrl:window.GLASS_BACKDROP,screenW:innerWidth,screenH:innerHeight*3,winX:0,winY:0,transparent:false});
+  /* foto Unsplash (Pawel Czerwinski); bila gagal dimuat/CORS, latar bawaan tetap dipakai */
+  const im=new Image();im.crossOrigin='anonymous';
+  im.onload=()=>{LG.setBackdrop({dataUrl:SRC,screenW:innerWidth,screenH:innerHeight*3,winX:0,winY:0,transparent:false});sync()};
+  im.src=SRC;
+  sync();addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);
+  new MutationObserver(()=>LG.refresh(30)).observe(mn,{attributes:true,attributeFilter:['class']});
+}
+/* init glass.js berjalan di DOMContentLoaded; tunggu sampai selesai */
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',startGlass):startGlass();
 
 /* skala diagram otomasi mengikuti lebar kartu */
 function fitPipe(){$$('.pwrap').forEach(w=>w.style.setProperty('--k',Math.min(1.6,w.clientWidth/340).toFixed(3)))}
