@@ -291,7 +291,7 @@ footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);position
   --lg-shadow:0 18px 44px -22px rgba(0,0,0,.75);
 }
 .ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.ambient::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,19,16,.25),rgba(16,19,16,.45)),url('https://images.unsplash.com/photo-1685871286419-58e4fc0de8e1?fm=jpg&q=65&w=900&h=1800&fit=crop') center/cover no-repeat}
+.ambient::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,19,16,.25),rgba(16,19,16,.45)),url('assets/bg.webp') center/cover no-repeat}
 .ambient i{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 66%);animation:drift var(--t) ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(var(--dx),var(--dy),0) scale(1.15)}}
 
@@ -330,6 +330,8 @@ footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);position
 .lite:not(.low){--lg-tint:rgba(22,30,24,.2)}
 .lite:not(.low) :is(.card,.vid,.badge,.dock,.contact,.more,.pcard){-webkit-backdrop-filter:blur(3px) saturate(130%);backdrop-filter:blur(3px) saturate(130%)}
 .lite :is(.nav,.mnav,.card,.vid,.badge,.dock,.contact,.more,.pcard){-webkit-backdrop-filter:none;backdrop-filter:none}
+/* header tetap terbaca di HP: tanpa blur, jadi tint dibuat lebih pekat agar teks di belakangnya tidak menembus */
+.lite .nav{background:linear-gradient(145deg,rgba(255,255,255,.08),transparent 55%),rgba(16,19,16,.88)}
 .lite .ambient i,.lite .sweep,.lite .spark{animation:none}
 .lite .card{transform-style:flat}
 
@@ -749,7 +751,7 @@ function startGlass(){
   const sync=()=>{const vh=innerHeight,H=vh*3,max=Math.max(1,document.documentElement.scrollHeight-vh);
     LG.setScreen(innerWidth,H);LG.setWindowPos(0,Math.min(1,scrollY/max)*(H-vh))};
   window.__lgSync=sync;
-  const SRC='https://images.unsplash.com/photo-1685871286419-58e4fc0de8e1?fm=jpg&q=70&w=1200&h=2400&fit=crop';
+  const SRC='assets/bg.webp';
   LG.setBackdrop({dataUrl:window.GLASS_BACKDROP,screenW:innerWidth,screenH:innerHeight*3,winX:0,winY:0,transparent:false});
   /* foto Unsplash (Pawel Czerwinski); bila gagal dimuat/CORS, latar bawaan tetap dipakai */
   const im=new Image();im.crossOrigin='anonymous';
@@ -808,6 +810,9 @@ if(pc&&!RM&&!LITE){pc.addEventListener('pointermove',e=>{const r=pc.getBoundingC
   const rgb=(v,d)=>{const h=root.getPropertyValue(v).trim().replace('#','');return h.length>=6?[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)):d};
   const A=rgb('--accent',[52,229,160]),B=rgb('--accent-2',[184,245,90]),L=24,pal=[];
   for(let k=0;k<L;k++){const m=k/(L-1);pal.push(`rgba(${A[0]+(B[0]-A[0])*m|0},${A[1]+(B[1]-A[1])*m|0},${A[2]+(B[2]-A[2])*m|0},${(.25+.75*m).toFixed(2)})`)}
+  /* wadah per warna: titik dikelompokkan lalu digambar dengan satu fill() per warna (belakang → depan) */
+  const bX=[],bY=[],bR=[],cnt=new Int32Array(L);
+  for(let k=0;k<L;k++){bX.push(new Float32Array(N));bY.push(new Float32Array(N));bR.push(new Float32Array(N))}
   function size(){dpr=Math.min(devicePixelRatio||1,1.5);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
   size();addEventListener('resize',size);
   cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;over=true});
@@ -818,7 +823,7 @@ if(pc&&!RM&&!LITE){pc.addEventListener('pointermove',e=>{const r=pc.getBoundingC
   let vis=true;new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(cv);
   function frame(){
     requestAnimationFrame(frame);if(!vis)return;
-    ctx.clearRect(0,0,W,H);
+    ctx.clearRect(0,0,W,H);cnt.fill(0);
     ay+=RM?0:.006;ax=Math.sin(performance.now()/4000)*.25;
     const ca=Math.cos(ay),sa=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax),S=Math.min(W,H)*.36,c=W/2,d=H/2;
     for(let i=0;i<N;i++){
@@ -827,8 +832,12 @@ if(pc&&!RM&&!LITE){pc.addEventListener('pointermove',e=>{const r=pc.getBoundingC
       const k=1.6/(2.2-z*.5);let X=c+x*S*k,Y=d+y*S*k;
       if(over){const dx=X-mx,dy=Y-my,d2=dx*dx+dy*dy;if(d2<8100&&d2>0){const dd=Math.sqrt(d2),f=(90-dd)/90*28;X+=dx/dd*f;Y+=dy/dd*f}}
       const m=(z+1)/2,idx=Math.max(0,Math.min(L-1,(m*(L-1)+.5)|0));
-      ctx.fillStyle=pal[idx];ctx.beginPath();ctx.arc(X,Y,.8+1.5*m,0,6.283);ctx.fill();
+      const n=cnt[idx]++;bX[idx][n]=X;bY[idx][n]=Y;bR[idx][n]=.8+1.5*m;
     }
+    for(let k=0;k<L;k++){const n=cnt[k];if(!n)continue;const xs=bX[k],ys=bY[k],rs=bR[k];
+      ctx.fillStyle=pal[k];ctx.beginPath();
+      for(let i=0;i<n;i++){ctx.moveTo(xs[i]+rs[i],ys[i]);ctx.arc(xs[i],ys[i],rs[i],0,6.283)}
+      ctx.fill()}
   }
   frame();
 })();
